@@ -3,7 +3,8 @@
 ### [GAME DESIGN DOC]() 
 - #### [OVERVIEW]()
 - #### [DETAILED FEATURES & MECHANICS]() 
--- ##### [INTERACTIONS & RULES]()
+  - #### [INTERACTIONS & RULES]()
+
 
 ### [TECHNICAL DESIGN DOC & ART LIST]()
 - #### [GAME ENGINE]()
