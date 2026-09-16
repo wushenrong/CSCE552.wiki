@@ -1,4 +1,3 @@
-### [TECHNICAL DESIGN DOC & ART LIST]()
 - #### [GAME ENGINE]()
 - #### [OTHER SOFTWARE / TOOLS]()
 - #### [PLATFORM]()
