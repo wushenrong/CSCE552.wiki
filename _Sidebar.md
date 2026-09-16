@@ -1,7 +1,9 @@
-### [HOME](https://github.com/wushenrong/CSCE552/wiki) 
+# [Home](https://github.com/wushenrong/csce552/wiki)
 
-### [GAME DESIGN DOC](https://github.com/wushenrong/CSCE552/wiki/GAME-DESIGN-DOC) 
+##
 
-### [TECHNICAL DESIGN DOC & ART LIST](https://github.com/wushenrong/CSCE552/wiki/TECHNICAL-DESIGN-DOC-&-ART-LIST)
+### [Game Design Document](https://github.com/wushenrong/csce552/wiki/GDD-and-TDD#1-game-design-document)
 
-### [SCHEDULE]()
+### [Technical Design Document & Art List](https://github.com/wushenrong/csce552/wiki/GDD-and-TDD#2-technical-design-document)
+
+### [Schedule]()

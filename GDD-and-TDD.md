@@ -1,0 +1,146 @@
+#
+
+By:
+
+<!-- TOC depthfrom:2 -->
+
+- [1. Game Design Document](#1-game-design-document)
+  - [1.1. Overview](#11-overview)
+  - [1.2. Detailed Features and Mechanics](#12-detailed-features-and-mechanics)
+    - [1.2.1. Interactions and Rules](#121-interactions-and-rules)
+      - [1.2.1.1. Board](#1211-board)
+      - [1.2.1.2. Tiles](#1212-tiles)
+      - [1.2.1.3. Reward Modifiers](#1213-reward-modifiers)
+      - [1.2.1.4. Boss Tile Modifiers](#1214-boss-tile-modifiers)
+      - [1.2.1.5. Scoring and Points](#1215-scoring-and-points)
+    - [1.2.2. Objectives](#122-objectives)
+    - [1.2.3. Conflict](#123-conflict)
+    - [1.2.4. Menus and Interfaces](#124-menus-and-interfaces)
+      - [1.2.4.1. HUD](#1241-hud)
+      - [1.2.4.2. Main Menu](#1242-main-menu)
+      - [1.2.4.3. Settings](#1243-settings)
+      - [1.2.4.4. Map](#1244-map)
+      - [1.2.4.5. Reward Selection](#1245-reward-selection)
+      - [1.2.4.6. Win-Lose Screen](#1246-win-lose-screen)
+- [2. Technical Design Document](#2-technical-design-document)
+  - [2.1. Game Engine](#21-game-engine)
+  - [2.2. Other Software / Tools](#22-other-software--tools)
+  - [2.3. Platform](#23-platform)
+  - [2.4. Scenes State Diagram](#24-scenes-state-diagram)
+  - [2.5. Scene List](#25-scene-list)
+    - [2.5.1. Main Menu](#251-main-menu)
+    - [2.5.2. Settings](#252-settings)
+    - [2.5.3. Dungeon Dive](#253-dungeon-dive)
+    - [2.5.4. Map](#254-map)
+    - [2.5.5. Reward Selection](#255-reward-selection)
+    - [2.5.6. Win-Lose Screen](#256-win-lose-screen)
+  - [2.6. Game Object / Component Design](#26-game-object--component-design)
+    - [2.6.1. Main Menu](#261-main-menu)
+    - [2.6.2. Level Generator](#262-level-generator)
+    - [2.6.3. Win-Lose / Settings / Rewards](#263-win-lose--settings--rewards)
+  - [2.7. Game Object List](#27-game-object-list)
+    - [2.7.1. Player Hand](#271-player-hand)
+    - [2.7.2. Board](#272-board)
+    - [2.7.3. Tiles](#273-tiles)
+    - [2.7.4. Board Modifier Aura](#274-board-modifier-aura)
+    - [2.7.5. Card Modifier Aura](#275-card-modifier-aura)
+    - [2.7.6. Deck](#276-deck)
+    - [2.7.7. Boss](#277-boss)
+    - [2.7.8. Level Manager](#278-level-manager)
+    - [2.7.9. Win-Lose Menu Manager](#279-win-lose-menu-manager)
+    - [2.7.10. Settings Menu Manager](#2710-settings-menu-manager)
+  - [2.8. Component List and Flow Chart](#28-component-list-and-flow-chart)
+
+<!-- /TOC -->
+
+## 1. Game Design Document
+
+### 1.1. Overview
+
+### 1.2. Detailed Features and Mechanics
+
+#### 1.2.1. Interactions and Rules
+
+##### 1.2.1.1. Board
+
+##### 1.2.1.2. Tiles
+
+##### 1.2.1.3. Reward Modifiers
+
+##### 1.2.1.4. Boss Tile Modifiers
+
+##### 1.2.1.5. Scoring and Points
+
+#### 1.2.2. Objectives
+
+#### 1.2.3. Conflict
+
+#### 1.2.4. Menus and Interfaces
+
+##### 1.2.4.1. HUD
+
+##### 1.2.4.2. Main Menu
+
+##### 1.2.4.3. Settings
+
+##### 1.2.4.4. Map
+
+##### 1.2.4.5. Reward Selection
+
+##### 1.2.4.6. Win-Lose Screen
+
+## 2. Technical Design Document
+
+### 2.1. Game Engine
+
+### 2.2. Other Software / Tools
+
+### 2.3. Platform
+
+### 2.4. Scenes State Diagram
+
+### 2.5. Scene List
+
+#### 2.5.1. Main Menu
+
+#### 2.5.2. Settings
+
+#### 2.5.3. Dungeon Dive
+
+#### 2.5.4. Map
+
+#### 2.5.5. Reward Selection
+
+#### 2.5.6. Win-Lose Screen
+
+### 2.6. Game Object / Component Design
+
+#### 2.6.1. Main Menu
+
+#### 2.6.2. Level Generator
+
+#### 2.6.3. Win-Lose / Settings / Rewards
+
+### 2.7. Game Object List
+
+#### 2.7.1. Player Hand
+
+#### 2.7.2. Board
+
+#### 2.7.3. Tiles
+
+#### 2.7.4. Board Modifier Aura
+
+#### 2.7.5. Card Modifier Aura
+
+#### 2.7.6. Deck
+
+#### 2.7.7. Boss
+
+#### 2.7.8. Level Manager
+
+#### 2.7.9. Win-Lose Menu Manager
+
+#### 2.7.10. Settings Menu Manager
+
+### 2.8. Component List and Flow Chart
