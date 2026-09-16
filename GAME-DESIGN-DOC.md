@@ -1,4 +1,3 @@
-### [GAME DESIGN DOC]() 
 - #### [OVERVIEW]()
 - #### [DETAILED FEATURES & MECHANICS]() 
   - #### [INTERACTIONS & RULES]()
