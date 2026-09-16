@@ -8,6 +8,8 @@ By:
     - [Reward Modifiers](#reward-modifiers)
     - [Boss Tile Modifiers](#boss-tile-modifiers)
     - [Scoring and Points](#scoring-and-points)
+  - [Objectives](#objectives)
+  - [Conflict](#conflict)
   - [Menus and Interfaces](#menus-and-interfaces)
     - [HUD](#hud)
     - [Main Menu](#main-menu)
@@ -31,6 +33,10 @@ By:
 #### Boss Tile Modifiers
 
 #### Scoring & Points
+
+### Objectives
+
+### Conflict
 
 ### Menus & Interfaces
 
