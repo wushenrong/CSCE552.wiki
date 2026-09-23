@@ -50,6 +50,7 @@ By:
     - [2.7.9. Win-Lose Menu Manager](#279-win-lose-menu-manager)
     - [2.7.10. Settings Menu Manager](#2710-settings-menu-manager)
   - [2.8. Component List and Flow Chart](#28-component-list-and-flow-chart)
+- [3. Schedule](#3-schedule)
 
 <!-- /TOC -->
 
@@ -144,3 +145,5 @@ By:
 #### 2.7.10. Settings Menu Manager
 
 ### 2.8. Component List and Flow Chart
+
+## 3. Schedule

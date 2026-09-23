@@ -1,1 +1,13 @@
-Welcome to the CSCE552 wiki!
+# CSCE 552 Game Design Wiki
+
+##
+
+- [Game Design Document](https://github.com/wushenrong/csce552/wiki/GDD-and-TDD#1-game-design-document)
+- [Technical Design Document & Art List](https://github.com/wushenrong/csce552/wiki/GDD-and-TDD#2-technical-design-document)
+- [Schedule](https://github.com/wushenrong/csce552/wiki/GDD-and-TDD#2-Schedule)
+
+## Game 2
+
+- [Game Design Document]()
+- [Technical Design Document & Art List]()
+- [Schedule]()
