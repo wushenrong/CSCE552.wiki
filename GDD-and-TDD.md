@@ -57,14 +57,20 @@ By:
 ## 1. Game Design Document
 
 ### 1.1. Overview
+Dungeon Dive will be an exciting 2D poker squares rogue-like where the player uses cards from a standard 52 card deck to fill out a randomized 5-by-5 board to beat levels and compete for a high score. There are several randomized elements to force player strategy and adaptation like card power-ups, board modifiers, and boss effects. This game will play similar to Balatro and Slay the Spire with card powers and deck management.
 
 ### 1.2. Detailed Features and Mechanics
 
 #### 1.2.1. Interactions and Rules
 
 ##### 1.2.1.1. Board
+The board will be a 5-by-5 area with 25 tiles where users play cards from their hand and form poker hands. The board can have modifiers for rows, columns, or individual tiles.
+<img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+
 
 ##### 1.2.1.2. Tiles
+Tiles are the areas on the board where the cards in a player's hand can be played. After modifiers are applied, a tile's score is taken into account for the row and column it is in. All tiles must be used in a round and only cards can be played in a tile.
+
 
 ##### 1.2.1.3. Reward Modifiers
 
