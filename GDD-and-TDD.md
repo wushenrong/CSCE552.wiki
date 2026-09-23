@@ -67,6 +67,7 @@ Dungeon Dive will be an exciting 2D poker squares rogue-like where the player us
 The board will be a 5-by-5 area with 25 tiles where users play cards from their hand and form poker hands. The board can have modifiers for rows, columns, or individual tiles.
 <p align="center">
   <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+
 Figure 1. Board Design
 </p>
 
