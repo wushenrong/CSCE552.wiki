@@ -76,18 +76,23 @@ Tiles are the areas on the board where the cards in a player's hand can be playe
 
 
 ##### 1.2.1.3. Reward Modifiers
+Reward Modifiers grant positive bonuses to tiles, allowing the player to score much higher than a traditional game of poker square. 
 
 ##### 1.2.1.4. Boss Tile Modifiers
+Boss Tile Modifiers are negative effects that inhibit or reduce the player's ability to score along the affected tiles.
 
 ##### 1.2.1.5. Scoring and Points
 
 #### 1.2.2. Objectives
+The main objective in the game will be to play out each round of poker square until the player is unable to successfully meet the point quota required to advance to the next round. Each progressive round will have a higher point quota the player must meet.
 
 #### 1.2.3. Conflict
+The player will need to carefully modify their deck with Reward Modifiers so they can continue to clear each successive round. Boss rounds will pose an extra challenge and can severely punish certain strategies.
 
 #### 1.2.4. Menus and Interfaces
 
 ##### 1.2.4.1. HUD
+The HUD or Heads up display will show all the important information such as current player reward modifiers, deck, board/tiles, current wave number, the round's point goal, the current points, the settings button, as well as a description for the next boss.
 
 ##### 1.2.4.2. Main Menu
 
