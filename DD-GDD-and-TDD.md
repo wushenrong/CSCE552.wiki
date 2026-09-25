@@ -147,22 +147,59 @@ This game will be released as a Windows executable.
 ### 2.7. Game Object List
 
 #### 2.7.1. Board
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.2. Cards
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.3. Board Modifier Aura
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.4. Card Modifier Aura
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.5. Deck
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.6. Boss
-
+- Description:
+- Tags:
+- Required Components: 
+- Related Game Objects:
+- Comments: 
 #### 2.7.7. Main Menu Manager
+- Description: Will handle button presses for the Main Menu and transition the player to the appropriate screne.
+- Tags: Scene Manager
+- Required Components: Main Menu Scene Manager
+- Related Game Objects: GUI Buttons, Dungeon Dive, Settings
+- Comments: 
 
 #### 2.7.8. Lose Menu Manager
+- Description: Will display the player's results when they fail to meet the point quota and will handle navigation back to the Main Menu.
+- Tags: 
+- Required Components:
+- Comments:
 
 #### 2.7.9. Settings Menu Manager
+- Description:
+- Tags: 
+- Required Components:
+- Comments:
 
 ### 2.8. Component List and Flow Chart
 
