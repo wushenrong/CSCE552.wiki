@@ -54,6 +54,7 @@ By: Keith Crase, Jonathan Grimes, Samuel Wu
 ## 1. Game Design Document
 
 ### 1.1. Overview
+
 Dungeon Dive will be an exciting 2D poker squares rogue-like where the player uses cards from a standard 52 card deck to fill out a randomized 5-by-5 board to beat levels and compete for a high score. There are several randomized elements to force player strategy and adaptation like card power-ups, board modifiers, and boss effects. This game will play similar to Balatro and Slay the Spire with card powers and deck management.
 
 ### 1.2. Detailed Features and Mechanics
@@ -61,34 +62,40 @@ Dungeon Dive will be an exciting 2D poker squares rogue-like where the player us
 #### 1.2.1. Interactions and Rules
 
 ##### 1.2.1.1. Board
-The board will be a 5-by-5 area with 25 tiles where users play cards from their hand and form poker hands. The board can have modifiers for rows, columns, or individual tiles.
-<p align="center">
-  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
 
-Figure 1. Board Design
-</p>
+The board will be a 5-by-5 area with 25 tiles where users play cards from their hand and form poker hands. The board can have modifiers for rows, columns, or individual tiles.
+
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 1. Board Design</p>
+</div>
 
 ##### 1.2.1.2. Tiles
+
 Tiles are the areas on the board where the cards in a player's hand can be played. After modifiers are applied, a tile's score is taken into account for the row and column it is in. All tiles must be used in a round and only cards can be played in a tile.
 
-
 ##### 1.2.1.3. Reward Modifiers
-Reward Modifiers grant positive bonuses to tiles, allowing the player to score much higher than a traditional game of poker square. 
+
+Reward Modifiers grant positive bonuses to tiles, allowing the player to score much higher than a traditional game of poker square.
 
 ##### 1.2.1.4. Boss Tile Modifiers
+
 Boss Tile Modifiers are negative effects that inhibit or reduce the player's ability to score along the affected tiles.
 
 ##### 1.2.1.5. Scoring and Points
 
 #### 1.2.2. Objectives
+
 The main objective in the game will be to play out each round of poker square until the player is unable to successfully meet the point quota required to advance to the next round. Each progressive round will have a higher point quota the player must meet.
 
 #### 1.2.3. Conflict
+
 The player will need to carefully modify their deck with Reward Modifiers so they can continue to clear each successive round. Boss rounds will pose an extra challenge and can severely punish certain strategies.
 
 #### 1.2.4. Menus and Interfaces
 
 ##### 1.2.4.1. HUD
+
 The HUD or Heads up display will show all the important information such as current player reward modifiers, deck, board/tiles, current wave number, the round's point goal, the current points, the settings button, as well as a description for the next boss.
 
 ##### 1.2.4.2. Main Menu
@@ -103,9 +110,13 @@ The HUD or Heads up display will show all the important information such as curr
 
 ### 2.1. Game Engine
 
+We will be using Godot Engine to create this game. This open source, multiple platform engine will allow us to build a Windows executable. In addition, it also provides most of the necessary functionalities in the way of managers, game objects, and components.
+
 ### 2.2. Other Software / Tools
 
 ### 2.3. Platform
+
+This game will be released as a Windows executable.
 
 ### 2.4. Scenes State Diagram
 
