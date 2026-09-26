@@ -117,8 +117,8 @@ Reward Modifiers grant positive bonuses to tiles, allowing the player to score m
 </div>
 
 <div align="center">
-<img width="400" alt="Reward Modifier Hover Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png" />
-<p>Figure 5. Reward Modifier Hover Example.</p>
+  <img width="400" alt="Boss Hover Example Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/boss_HOVER_example_sketch.png" />
+  <p>Figure 5. Boss Hover Example.</p>
 </div>
 
 ##### 1.2.1.4. Boss Tile Modifiers
@@ -137,7 +137,7 @@ Boss Tile Modifiers are negative effects that inhibit or reduce the player's abi
 
 ##### 1.2.1.5. Scoring and Points
 
-Points are determined using ‘poker hand’ point tallying applied to columns and rows. 
+Points are determined using ‘poker hand’ point tallying applied to columns and rows.
 
 #### 1.2.2. Objectives
 
@@ -854,3 +854,210 @@ This game will be released as a Windows executable.
 </table>
 
 ## 3. Schedule
+
+<table>
+  <tr>
+    <th>Week</th>
+    <th>Team Tasks</th>
+    <th>Programming Tasks</th>
+    <th>Art Tasks</th>
+    <th>Testing TODO</th>
+  </tr>
+  <tr>
+    <td>Week00</td>
+    <td>
+      <ul>
+        <li>Finish and Submit the Game Design Document</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Set up the Godot Project</li>
+        <li>Create a Test Scene for putting together and testing Prefab GO’s.</li>
+        <li>Game Board Scene
+          <ul>
+            <li>5x5 board layout</li>
+            <li>Deck draw and shuffle system</li>
+            <li>Card placement on empty tiles</li>
+          </ul>
+        </li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Concept Art
+          <ul>
+            <li>Player Sprite</li>
+            <li>Board Sprite</li>
+            <li>Tile Sprites</li>
+            <li>Modifier Sprites</li>
+            <li>Card Sprites</li>
+          </ul>
+        </li>
+        <li>Card Draw SFX</li>
+        <li>Card Place SFX</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Cards are drawn from the deck correctly.</li>
+        <li>Cards can be placed on empty tiles.</li>
+        <li>Cards cannot be placed on occupied tiles.</li>
+        <li>Board is full after 25 cards are placed.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Week01</td>
+    <td>
+      <ul>
+        <li>Weekly Update 01</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Poker hand evaluation for rows and columns</li>
+        <li>Scoring system (chips and mult)</li>
+        <li>Point quota check when the board is full</li>
+        <li>HUD for score, point quota, and cards remaining</li>
+        <li>Reward modifier system (card and board modifiers)</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Finalize Sprites
+          <ul>
+            <li>Card Sprites</li>
+            <li>Board Sprite</li>
+            <li>Tile Sprites</li>
+            <li>Modifier Sprites</li>
+          </ul>
+        </li>
+        <li>Game Board Background Sprite</li>
+        <li>HUD Sprites</li>
+        <li>Scoring SFX</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Each poker hand is identified correctly.</li>
+        <li>Row and column scores are calculated correctly.</li>
+        <li>Score and point quota are displayed correctly.</li>
+        <li>Reward modifiers apply the correct effects in the correct order.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Week02<br>PROOF OF CONCEPT</td>
+    <td>
+      <ul>
+        <li>Submit Proof of Concept</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Main Menu Scene</li>
+        <li>Pause Menu Scene</li>
+        <li>Settings Menu Scene</li>
+        <li>Temporary Rewards and Lose Menu Scenes</li>
+        <li>Transitions between all scenes</li>
+        <li>Level progression and increasing point quota</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Main Menu Background Sprite</li>
+        <li>Menu Button Sprites</li>
+        <li>Main Menu Music</li>
+        <li>Game Board Music</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Menu Systems</li>
+        <li>Player can start a new game.</li>
+        <li>Player can pause and resume the game.</li>
+        <li>Player can beat a level.</li>
+        <li>Player can lose a level.</li>
+        <li>Point quota increases each level.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Week03</td>
+    <td>
+      <ul>
+        <li>Post Proof of Concept Meeting.</li>
+        <li>Finalize Plans for the Final Release.</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Boss levels and boss tile modifiers</li>
+        <li>Rewards Scene</li>
+        <li>Lose Menu Scene</li>
+        <li>Save and Continue system</li>
+        <li>Settings (volume controls)</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Boss Sprites</li>
+        <li>Boss Tile Modifier Sprites</li>
+        <li>Rewards and Lose Menu Background Sprites</li>
+        <li>Boss Music</li>
+        <li>Lose Menu Music</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Boss tile modifiers apply correctly.</li>
+        <li>Chosen rewards carry into the next level.</li>
+        <li>Continue loads the saved run.</li>
+        <li>Settings changes are saved and applied.</li>
+        <li>Lose Menu returns the player to the Main Menu.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Week04<br>FINAL RELEASE</td>
+    <td>
+      <ul>
+        <li>Submit the Final Releases
+          <ul>
+            <li>Windows Executable</li>
+            <li>Web GL Build</li>
+          </ul>
+        </li>
+        <li>Submit the Postmortem</li>
+        <li>Submit the Game Trailer</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Fix bugs and fine tune the game.</li>
+        <li>Create the Final Builds
+          <ul>
+            <li>Windows Executable</li>
+            <li>Web GL Build</li>
+          </ul>
+        </li>
+        <li>Finish Post-Mortem</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Game Trailer</li>
+        <li>Promotional Materials</li>
+        <li>Finish Post-Mortem</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Balance point quotas, reward modifiers, and bosses.</li>
+        <li>Play a full run from the Main Menu to the Lose Menu.</li>
+        <li>Final builds run on Windows and in the browser.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
