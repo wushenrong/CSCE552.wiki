@@ -181,7 +181,6 @@ This game will be released as a Windows executable.
     <td><b>Game Objects</b></td>
     <td>
       Pause (GUI)<br>
-      UI Manager<br>
       Canvas<br>
       Event System<br>
       Main Camera
@@ -252,17 +251,13 @@ This game will be released as a Windows executable.
       Score Manager<br>
       Boss Manager<br>
       Modifier Manager<br>
-      UI Manager<br>
       Board<br>
       Board Tile<br>
       Card<br>
       Line Result Indicator<br>
-      Joker Slot Area<br>
-      Joker<br>
       Next Card Preview<br>
       Boss Display<br>
       Score Popup<br>
-      HUD<br>
       Canvas<br>
       Event System<br>
       Main Camera
@@ -281,7 +276,7 @@ This game will be released as a Windows executable.
   </tr>
   <tr>
     <td><b>Objectives</b></td>
-    <td>Will let the player choose a reward, such as a card modifier, board modifier, or joker, after beating a level.</td>
+    <td>Will let the player choose a reward, such as a card modifier and board modifier after beating a level.</td>
   </tr>
   <tr>
     <td><b>Outgoing Transitions</b></td>
@@ -292,9 +287,6 @@ This game will be released as a Windows executable.
   <tr>
     <td><b>Game Objects</b></td>
     <td>
-      Shop Manager<br>
-      Shop Panel (GUI)<br>
-      Shop Item<br>
       Modifier Manager<br>
       Deck Manager<br>
       Canvas<br>
@@ -304,7 +296,7 @@ This game will be released as a Windows executable.
   </tr>
   <tr>
     <td><b>Comments</b></td>
-    <td>The chosen reward is added to the player's deck or joker slots and carries into the next level. The Game Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
+    <td>The chosen reward is added to the player's deck slots and carries into the next level. The Game Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
   </tr>
 </table>
 
@@ -368,7 +360,7 @@ This game will be released as a Windows executable.
   <tr><td><b>Associations</b></td><td>
       Canvas
     </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Orthographic camera sized so the full 5x5 board, joker area, and next card preview fit on screen.</td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Orthographic camera sized so the full 5x5 board and next card preview fit on screen.</td></tr>
 </table>
 
 #### 2.7.2 Event System
@@ -397,7 +389,7 @@ This game will be released as a Windows executable.
 
 <table>
   <tr><th colspan="3">Game Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will control the overall run: current ante, money, and changing between the round, shop, and boss phases.</td></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will control the overall run: current ante, money, and changing between the round and boss phases.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>GameController</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
       Transform<br>
@@ -412,8 +404,6 @@ This game will be released as a Windows executable.
       Round Manager<br>
       Deck Manager<br>
       Boss Manager<br>
-      Shop Manager<br>
-      UI Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Single instance. Holds run data that carries over between rounds.</td></tr>
 </table>
@@ -462,9 +452,8 @@ This game will be released as a Windows executable.
       Card<br>
       Next Card Preview<br>
       Round Manager<br>
-      Shop Manager
     </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>The deck persists across rounds so card modifiers bought in the shop stay on their cards.</td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>The deck persists across rounds so card modifiers stay on their cards.</td></tr>
 </table>
 
 #### 2.7.6 Board Manager
@@ -509,12 +498,11 @@ This game will be released as a Windows executable.
     </td></tr>
   <tr><td><b>Associations</b></td><td>
       Board Manager<br>
-      Joker Slot Area<br>
       Boss Manager<br>
       Line Result Indicator<br>
       Score Popup
     </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Score is chips × mult. Card modifiers are applied first, then jokers in slot order. Base chips and mult per hand type come from HandTypeData ScriptableObjects.</td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Score is chips × mult. Card modifiers are applied first. Base chips and mult per hand type come from HandTypeData ScriptableObjects.</td></tr>
 </table>
 
 #### 2.7.8 Boss Manager
@@ -541,58 +529,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Boss rules (e.g. a locked tile or a suit that scores 0) are stored as BossData ScriptableObjects.</td></tr>
 </table>
 
-#### 2.7.9 Shop Manager
-
-<table>
-  <tr><th colspan="3">Shop Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will generate shop items between rounds and handle buying and selling.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Shop Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Shop Item<br>
-      Shop Panel<br>
-      Deck Manager<br>
-      Joker Slot Area<br>
-      Game Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Spends and refunds money stored in the Game Manager.</td></tr>
-</table>
-
-#### 2.7.10 UI Manager
-
-<table>
-  <tr><th colspan="3">UI Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will update the HUD and open and close GUI panels.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      UI Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Canvas<br>
-      HUD<br>
-      Pause<br>
-      Shop Panel<br>
-      Round Won<br>
-      Game Over
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Other managers call the UI Manager instead of changing GUI elements directly.</td></tr>
-</table>
-
-#### 2.7.11 Audio Manager
+#### 2.7.9 Audio Manager
 
 <table>
   <tr><th colspan="3">Audio Manager</th></tr>
@@ -614,7 +551,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Uses DontDestroyOnLoad so music continues between scenes.</td></tr>
 </table>
 
-#### 2.7.12 Board
+#### 2.7.10 Board
 
 <table>
   <tr><th colspan="3">Board<br>(Prefab)</th></tr>
@@ -636,7 +573,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Spawns the 25 tiles and 10 line result indicators when the scene loads.</td></tr>
 </table>
 
-#### 2.7.13 Board Tile
+#### 2.7.11 Board Tile
 
 <table>
   <tr><th colspan="3">Board Tile<br>(Prefab)</th></tr>
@@ -660,7 +597,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Stores its row and column index. Can be locked or changed by a boss rule.</td></tr>
 </table>
 
-#### 2.7.14 Card
+#### 2.7.12 Card
 
 <table>
   <tr><th colspan="3">Card<br>(Prefab)</th></tr>
@@ -685,7 +622,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Rank, suit, and sprite come from CardData. Modifiers come from CardModifierData ScriptableObjects.</td></tr>
 </table>
 
-#### 2.7.15 Line Result Indicator
+#### 2.7.13 Line Result Indicator
 
 <table>
   <tr><th colspan="3">Line Result Indicator<br>(Prefab)</th></tr>
@@ -706,7 +643,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>There are 10 instances: one at the end of each row and each column.</td></tr>
 </table>
 
-#### 2.7.16  Next Card Preview
+#### 2.7.14  Next Card Preview
 
 <table>
   <tr><th colspan="3">Next Card Preview<br>(Prefab)</th></tr>
@@ -730,7 +667,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Receives a new card from the Deck Manager after each placement.</td></tr>
 </table>
 
-#### 2.7.17 Boss Display
+#### 2.7.15 Boss Display
 
 <table>
   <tr><th colspan="3">Boss Display<br>(Prefab)</th></tr>
@@ -752,31 +689,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Updated at the start of each boss round.</td></tr>
 </table>
 
-#### 2.7.18 Shop Item
-
-<table>
-  <tr><th colspan="3">Shop Item<br>(Prefab)</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will represent an item for sale in the shop.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Image<br>
-      GUI Label<br>
-      GUI Button<br>
-      Shop Item (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Shop Panel</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Shop Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Used for jokers, card modifiers, and card packs.</td></tr>
-</table>
-
-#### 2.7.19 Score Popup
+#### 2.7.16 Score Popup
 
 <table>
   <tr><th colspan="3">Score Popup<br>(Prefab)</th></tr>
@@ -798,7 +711,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Destroys itself after a short animation.</td></tr>
 </table>
 
-#### 2.7.20 Canvas (GUI)
+#### 2.7.17 Canvas (GUI)
 
 <table>
   <tr><th colspan="3">Canvas</th></tr>
@@ -813,43 +726,18 @@ This game will be released as a Windows executable.
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
   <tr><td><b>Children</b></td><td>
-      HUD<br>
       Pause<br>
-      Shop Panel<br>
       Round Won<br>
       Game Over<br>
       Boss Display
     </td></tr>
   <tr><td><b>Associations</b></td><td>
       Main Camera<br>
-      UI Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>This provides the GUI elements of the game.</td></tr>
 </table>
 
-#### 2.7.21 HUD (GUI)
-
-<table>
-  <tr><th colspan="3">HUD</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will display the current score, target score, money, round, and deck count.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Label<br>
-      GUI Image
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      UI Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Visible during rounds.</td></tr>
-</table>
-
-#### 2.7.22 Pause (GUI)
+#### 2.7.18 Pause (GUI)
 
 <table>
   <tr><th colspan="3">Pause</th></tr>
@@ -865,36 +753,11 @@ This game will be released as a Windows executable.
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      UI Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Sets the time scale to 0 so the game loop will not update.</td></tr>
 </table>
 
-#### 2.7.23 Shop Panel (GUI)
-
-<table>
-  <tr><th colspan="3">Shop Panel</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will display the shop between rounds.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Image<br>
-      GUI Label<br>
-      GUI Button
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
-  <tr><td><b>Children</b></td><td>
-      Shop Item
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Shop Manager<br>
-      UI Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Contains a button to continue to the next round.</td></tr>
-</table>
-
-### 2.7.24 Round Won (GUI)
+### 2.7.19 Round Won (GUI)
 
 <table>
   <tr><th colspan="3">Round Won</th></tr>
@@ -913,12 +776,11 @@ This game will be released as a Windows executable.
     </td></tr>
   <tr><td><b>Associations</b></td><td>
       Game Manager<br>
-      UI Manager
     </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Shows the final score and money earned. The continue button opens the shop.</td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Shows the final score and money earned. </td></tr>
 </table>
 
-#### 2.7.25 Game Over (GUI)
+#### 2.7.20 Game Over (GUI)
 
 <table>
   <tr><th colspan="3">Game Over</th></tr>
@@ -937,12 +799,11 @@ This game will be released as a Windows executable.
     </td></tr>
   <tr><td><b>Associations</b></td><td>
       Game Manager<br>
-      UI Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Contains buttons to retry or return to Scene01 (Main Menu).</td></tr>
 </table>
 
-#### 2.7.26 Modifier Manager
+#### 2.7.21 Modifier Manager
 
 <table>
   <tr><th colspan="3">Modifier Manager</th></tr>
@@ -961,9 +822,7 @@ This game will be released as a Windows executable.
       Card<br>
       Board<br>
       Board Tile<br>
-      Joker<br>
       Score Manager<br>
-      Shop Manager<br>
       Deck Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Modifier effects are stored as ScriptableObjects. The Score Manager asks the Modifier Manager for active modifiers during scoring.</td></tr>
