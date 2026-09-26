@@ -127,14 +127,217 @@ This game will be released as a Windows executable.
 ### 2.5. Scene List
 
 #### 2.5.1. Main Menu
+<table>
+  <tr>
+    <th colspan="2">Scene01</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will provide the player with a way to start a new run, continue a saved run, view settings, and exit.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Game Board WHEN Player presses "New Game" Button.<br>
+      TO Game Board WHEN Player presses "Continue" Button.<br>
+      TO Settings Menu WHEN Player presses "Settings" Button.<br>
+      TO Exit WHEN Player presses "Exit" Button.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Main Menu Manager<br>
+      Main Camera<br>
+      Canvas<br>
+      Event System<br>
+      Audio Manager
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>The "Continue" button should only be available when a saved run exists. The Audio Manager is created here and persists between scenes.</td>
+  </tr>
+</table>
 
-#### 2.5.2. Settings
+#### 2.5.2 Pause Menu
+<table>
+  <tr>
+    <th colspan="2">Scene02</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will pause the current run and give the player a way to resume, view settings, or exit.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Game Board WHEN Player presses "Back" Button.<br>
+      TO Settings Menu WHEN Player presses "Settings" Button.<br>
+      TO Exit WHEN Player presses "Exit" Button.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Pause (GUI)<br>
+      UI Manager<br>
+      Canvas<br>
+      Event System<br>
+      Main Camera
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>Sets the time scale to 0 while open. Should be loaded on top of the Game Board so the current board and run data are not lost.</td>
+  </tr>
+</table>
 
-#### 2.5.3. Game Board
+#### 2.5.3. Settings
+<table>
+  <tr>
+    <th colspan="2">Scene03</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will provide the player with a way to change game settings such as music and sound effect volume.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Pause Menu WHEN Player presses "Back" Button during a run.<br>
+      TO Main Menu WHEN Player presses "Back" Button at the main menu.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Settings Menu Manager<br>
+      Audio Manager<br>
+      Canvas<br>
+      Event System<br>
+      Main Camera
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>The "Back" button returns to whichever menu opened Settings: the Pause Menu during a run, or the Main Menu otherwise.</td>
+  </tr>
+</table>
 
-#### 2.5.4. Reward Selection
+#### 2.5.4. Game Board
+<table>
+  <tr>
+    <th colspan="2">Scene04</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will be the main gameplay scene, where the player places cards on the 25-tile board to build poker hands in each row and column and meet the point quota.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Pause Menu WHEN Player presses "Pause" Button.<br>
+      TO Reward WHEN level is beaten.<br>
+      TO Lose Menu WHEN Player fails to beat the level.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Game Manager<br>
+      Round Manager<br>
+      Deck Manager<br>
+      Board Manager<br>
+      Score Manager<br>
+      Boss Manager<br>
+      Modifier Manager<br>
+      UI Manager<br>
+      Board<br>
+      Board Tile<br>
+      Card<br>
+      Line Result Indicator<br>
+      Joker Slot Area<br>
+      Joker<br>
+      Next Card Preview<br>
+      Boss Display<br>
+      Score Popup<br>
+      HUD<br>
+      Canvas<br>
+      Event System<br>
+      Main Camera
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>The level is scored once all 25 tiles are filled. The level is beaten if the final score meets or exceeds the point quota. On boss levels, the Boss Manager applies the boss rule before cards are placed.</td>
+  </tr>
+</table>
 
-#### 2.5.5. Lose Screen
+#### 2.5.5. Reward Selection
+<table>
+  <tr>
+    <th colspan="2">Scene05</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will let the player choose a reward, such as a card modifier, board modifier, or joker, after beating a level.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Game Board WHEN Player chooses reward.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Shop Manager<br>
+      Shop Panel (GUI)<br>
+      Shop Item<br>
+      Modifier Manager<br>
+      Deck Manager<br>
+      Canvas<br>
+      Event System<br>
+      Main Camera
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>The chosen reward is added to the player's deck or joker slots and carries into the next level. The Game Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
+  </tr>
+</table>
+
+#### 2.5.6. Lose Screen
+<table>
+  <tr>
+    <th colspan="2">Scene06</th>
+  </tr>
+  <tr>
+    <td><b>Objectives</b></td>
+    <td>Will display the player's results when they fail to meet the point quota and return them to the Main Menu.</td>
+  </tr>
+  <tr>
+    <td><b>Outgoing Transitions</b></td>
+    <td>
+      TO Main Menu WHEN Player presses "Main Menu" Button.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Game Objects</b></td>
+    <td>
+      Lose Menu Manager<br>
+      Game Over (GUI)<br>
+      Canvas<br>
+      Event System<br>
+      Main Camera
+    </td>
+  </tr>
+  <tr>
+    <td><b>Comments</b></td>
+    <td>Shows the final score, the point total, and the level reached. Ends the current run.</td>
+  </tr>
+</table>
 
 ### 2.6. Game Object / Component Design
 
