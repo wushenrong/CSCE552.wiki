@@ -57,6 +57,16 @@ By: Keith Crase, Jonathan Grimes, Samuel Wu
 
 Dungeon Dive will be an exciting 2D poker squares rogue-like where the player uses cards from a standard 52 card deck to fill out a randomized 5-by-5 board to beat levels and compete for a high score. There are several randomized elements to force player strategy and adaptation like card power-ups, board modifiers, and boss effects. This game will play similar to Balatro and Slay the Spire with card powers and deck management.
 
+<div align="center">
+  <img width="597" height="335" alt="image" src="https://github.com/user-attachments/assets/4747915c-7945-4541-870a-dce016150562" />
+  <p>Figure 1. Balatro</p>
+</div>
+
+<div align="center">
+  <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/45630660-2d76-4d1e-a161-82b7625d2ece" />
+  <p>Figure 2. Slay the Spire</p>
+</div>
+
 ### 1.2. Detailed Features and Mechanics
 
 #### 1.2.1. Interactions and Rules
@@ -67,7 +77,7 @@ The board will be a 5-by-5 area with 25 tiles where users play cards from their 
 
 <div align="center">
   <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
-  <p>Figure 1. Board Design</p>
+  <p>Figure 3. Board Design</p>
 </div>
 
 ##### 1.2.1.2. Tiles
@@ -244,7 +254,7 @@ This game will be released as a Windows executable.
   <tr>
     <td><b>Game Objects</b></td>
     <td>
-      Game Manager<br>
+      Level Manager<br>
       Round Manager<br>
       Deck Manager<br>
       Board Manager<br>
@@ -296,7 +306,7 @@ This game will be released as a Windows executable.
   </tr>
   <tr>
     <td><b>Comments</b></td>
-    <td>The chosen reward is added to the player's deck slots and carries into the next level. The Game Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
+    <td>The chosen reward is added to the player's deck slots and carries into the next level. The Level Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
   </tr>
 </table>
 
@@ -385,15 +395,15 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Required by Unity for GUI buttons to receive clicks.</td></tr>
 </table>
 
-#### 2.7.3 Game Manager
+#### 2.7.3 Level Manager
 
 <table>
-  <tr><th colspan="3">Game Manager</th></tr>
+  <tr><th colspan="3">Level Manager</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will control the overall run: current ante, money, and changing between the round and boss phases.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>GameController</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
       Transform<br>
-      Game Manager (Script)
+      Level Manager (Script)
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
@@ -428,7 +438,7 @@ This game will be released as a Windows executable.
       Board Manager<br>
       Score Manager<br>
       Boss Manager<br>
-      Game Manager
+      Level Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>The round ends when all 25 tiles are filled. The final score is compared against the boss/round target score.</td></tr>
 </table>
@@ -524,7 +534,7 @@ This game will be released as a Windows executable.
       Boss Display<br>
       Board Manager<br>
       Score Manager<br>
-      Game Manager
+      Level Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Boss rules (e.g. a locked tile or a suit that scores 0) are stored as BossData ScriptableObjects.</td></tr>
 </table>
@@ -546,7 +556,7 @@ This game will be released as a Windows executable.
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      Game Manager
+      Level Manager
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Uses DontDestroyOnLoad so music continues between scenes.</td></tr>
 </table>
@@ -775,7 +785,7 @@ This game will be released as a Windows executable.
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      Game Manager<br>
+      Level Manager<br>
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Shows the final score and money earned. </td></tr>
 </table>
@@ -798,7 +808,7 @@ This game will be released as a Windows executable.
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      Game Manager<br>
+      Level Manager<br>
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Contains buttons to retry or return to Scene01 (Main Menu).</td></tr>
 </table>
