@@ -1,6 +1,8 @@
 # Dungeon Dive
 
-By: Keith Crase, Jonathan Grimes, Samuel Wu
+By: The Diggy Dungeoneers
+
+Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 <!-- TOC depthfrom:2 -->
 
@@ -28,25 +30,46 @@ By: Keith Crase, Jonathan Grimes, Samuel Wu
   - [2.4. Scenes State Diagram](#24-scenes-state-diagram)
   - [2.5. Scene List](#25-scene-list)
     - [2.5.1. Main Menu](#251-main-menu)
-    - [2.5.2. Settings](#252-settings)
-    - [2.5.3. Game Board](#253-game-board)
-    - [2.5.4. Reward Selection](#254-reward-selection)
-    - [2.5.5. Lose Screen](#255-lose-screen)
+    - [2.5.2. Pause Menu](#252-pause-menu)
+    - [2.5.3. Settings](#253-settings)
+    - [2.5.4. Game Board](#254-game-board)
+    - [2.5.5. Reward Selection](#255-reward-selection)
+    - [2.5.6. Lose Screen](#256-lose-screen)
   - [2.6. Game Object / Component Design](#26-game-object--component-design)
     - [2.6.1. Main Menu](#261-main-menu)
     - [2.6.2. Settings](#262-settings)
     - [2.6.3. Game Board](#263-game-board)
   - [2.7. Game Object List](#27-game-object-list)
-    - [2.7.1. Board](#271-board)
-    - [2.7.2. Cards](#272-cards)
-    - [2.7.3. Board Modifier Aura](#273-board-modifier-aura)
-    - [2.7.4. Card Modifier Aura](#274-card-modifier-aura)
-    - [2.7.5. Deck](#275-deck)
-    - [2.7.6. Boss](#276-boss)
-    - [2.7.7. Main Menu Manager](#277-main-menu-manager)
-    - [2.7.8. Lose Menu Manager](#278-lose-menu-manager)
-    - [2.7.9. Settings Menu Manager](#279-settings-menu-manager)
+    - [2.7.1. Main Camera](#271-main-camera)
+    - [2.7.2. Level Manager](#272-level-manager)
+    - [2.7.3. Board](#273-board)
+    - [2.7.4. Board Tile](#274-board-tile)
+    - [2.7.5. Card](#275-card)
+    - [2.7.6. Line Result Indicator](#276-line-result-indicator)
+    - [2.7.7. Boss Display](#277-boss-display)
+    - [2.7.8. Score Popup](#278-score-popup)
+    - [2.7.9. Canvas (GUI)](#279-canvas-gui)
+    - [2.7.10. Pause (GUI)](#2710-pause-gui)
+    - [2.7.11. Lose Menu (GUI)](#2711-lose-menu-gui)
   - [2.8. Component List and Flow Chart](#28-component-list-and-flow-chart)
+    - [2.8.1. UserInput](#281-userinput)
+    - [2.8.2. MainMenuManager](#282-mainmenumanager)
+    - [2.8.3. SettingsManager](#283-settingsmanager)
+    - [2.8.4. LevelManager](#284-levelmanager)
+    - [2.8.5. RewardsManager](#285-rewardsmanager)
+    - [2.8.6. PauseManager](#286-pausemanager)
+    - [2.8.7. RewardModifier](#287-rewardmodifier)
+    - [2.8.8. BossModifier](#288-bossmodifier)
+    - [2.8.9. Sprite2D (Provided)](#289-sprite2d-provided)
+    - [2.8.10. AnimatedSprite2D (Provided)](#2810-animatedsprite2d-provided)
+    - [2.8.11. Transform2D (Provided)](#2811-transform2d-provided)
+    - [2.8.12. Camera2D (Provided)](#2812-camera2d-provided)
+    - [2.8.13. AudioListener2D (Provided)](#2813-audiolistener2d-provided)
+    - [2.8.14. AudioStreamProvider (Provided)](#2814-audiostreamprovider-provided)
+    - [2.8.15. CanvasLayer (Provided)](#2815-canvaslayer-provided)
+    - [2.8.16. Label (Provided)](#2816-label-provided)
+    - [2.8.17. Image (Provided)](#2817-image-provided)
+    - [2.8.18. Button (Provided)](#2818-button-provided)
 - [3. Schedule](#3-schedule)
 
 <!-- /TOC -->
@@ -114,6 +137,8 @@ Boss Tile Modifiers are negative effects that inhibit or reduce the player's abi
 
 ##### 1.2.1.5. Scoring and Points
 
+Points are determined using ‘poker hand’ point tallying applied to columns and rows.
+
 #### 1.2.2. Objectives
 
 The main objective in the game will be to play out each round of poker square until the player is unable to successfully meet the point quota required to advance to the next round. Each progressive round will have a higher point quota the player must meet.
@@ -134,6 +159,7 @@ The HUD or Heads up display will show all the important information such as curr
 </div>
 
 ##### 1.2.4.2. Main Menu
+
 The main menu will feature the title of the game and buttons to start the game, go to the rules of the game, go to the game settings menu, or exit the program.
 
 <div align="center">
@@ -142,6 +168,7 @@ The main menu will feature the title of the game and buttons to start the game, 
 </div>
 
 ##### 1.2.4.3. Settings
+
 The settings screen will feature sliders that allow the user to adjust in-game sound effects and the background music.
 
 <div align="center">
@@ -150,14 +177,16 @@ The settings screen will feature sliders that allow the user to adjust in-game s
 </div>
 
 ##### 1.2.4.4. Reward Selection
+
 This screen will appear after a successful round and will allow the player to choose one of three randomized Reward Modifiers to modify their deck. Each reward option will have a hover that aids in visualizing how tiles are modified.
 
 <div align="center">
-<img width="400" alt="Reward Modifier Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifier_sketch.png" />
-<p>Figure 11. Reward Modifier Example.</p>
+<img width="400" alt="Reward Modifier Hover Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png" />
+<p>Figure X. Reward Modifier Hover Example.</p>
 </div>
 
 ##### 1.2.4.5. Lose Screen
+
 When a player fails to meet the point quota to progress to the next round, they are presented with a screen with this information, the current round, their highest score amongst their rounds, and a button to return to the title screen.
 
 <div align="center">
@@ -182,6 +211,7 @@ This game will be released as a Windows executable.
 ### 2.5. Scene List
 
 #### 2.5.1. Main Menu
+
 <table>
   <tr>
     <th colspan="2">Scene01</th>
@@ -204,18 +234,17 @@ This game will be released as a Windows executable.
     <td>
       Main Menu Manager<br>
       Main Camera<br>
-      Canvas<br>
-      Event System<br>
-      Audio Manager
+      Canvas
     </td>
   </tr>
   <tr>
     <td><b>Comments</b></td>
-    <td>The "Continue" button should only be available when a saved run exists. The Audio Manager is created here and persists between scenes.</td>
+    <td>The "Continue" button should only be available when a saved run exists.</td>
   </tr>
 </table>
 
-#### 2.5.2 Pause Menu
+#### 2.5.2. Pause Menu
+
 <table>
   <tr>
     <th colspan="2">Scene02</th>
@@ -237,7 +266,6 @@ This game will be released as a Windows executable.
     <td>
       Pause (GUI)<br>
       Canvas<br>
-      Event System<br>
       Main Camera
     </td>
   </tr>
@@ -248,6 +276,7 @@ This game will be released as a Windows executable.
 </table>
 
 #### 2.5.3. Settings
+
 <table>
   <tr>
     <th colspan="2">Scene03</th>
@@ -267,9 +296,7 @@ This game will be released as a Windows executable.
     <td><b>Game Objects</b></td>
     <td>
       Settings Menu Manager<br>
-      Audio Manager<br>
       Canvas<br>
-      Event System<br>
       Main Camera
     </td>
   </tr>
@@ -280,6 +307,7 @@ This game will be released as a Windows executable.
 </table>
 
 #### 2.5.4. Game Board
+
 <table>
   <tr>
     <th colspan="2">Scene04</th>
@@ -300,21 +328,13 @@ This game will be released as a Windows executable.
     <td><b>Game Objects</b></td>
     <td>
       Level Manager<br>
-      Round Manager<br>
-      Deck Manager<br>
-      Board Manager<br>
-      Score Manager<br>
-      Boss Manager<br>
-      Modifier Manager<br>
       Board<br>
       Board Tile<br>
       Card<br>
       Line Result Indicator<br>
-      Next Card Preview<br>
       Boss Display<br>
       Score Popup<br>
       Canvas<br>
-      Event System<br>
       Main Camera
     </td>
   </tr>
@@ -325,13 +345,14 @@ This game will be released as a Windows executable.
 </table>
 
 #### 2.5.5. Reward Selection
+
 <table>
   <tr>
     <th colspan="2">Scene05</th>
   </tr>
   <tr>
     <td><b>Objectives</b></td>
-    <td>Will let the player choose a reward, such as a card modifier and board modifier after beating a level.</td>
+    <td>Will let the player choose a reward, such as a card modifier after beating a level.</td>
   </tr>
   <tr>
     <td><b>Outgoing Transitions</b></td>
@@ -342,20 +363,19 @@ This game will be released as a Windows executable.
   <tr>
     <td><b>Game Objects</b></td>
     <td>
-      Modifier Manager<br>
-      Deck Manager<br>
+      Reward Manager<br>
       Canvas<br>
-      Event System<br>
       Main Camera
     </td>
   </tr>
   <tr>
     <td><b>Comments</b></td>
-    <td>The chosen reward is added to the player's deck slots and carries into the next level. The Level Manager and Deck Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
+    <td>The chosen reward is added to the player's deck slots and carries into the next level. The Level Manager must persist between scenes (DontDestroyOnLoad) so run data is kept.</td>
   </tr>
 </table>
 
 #### 2.5.6. Lose Screen
+
 <table>
   <tr>
     <th colspan="2">Scene06</th>
@@ -374,9 +394,8 @@ This game will be released as a Windows executable.
     <td><b>Game Objects</b></td>
     <td>
       Lose Menu Manager<br>
-      Game Over (GUI)<br>
+      Lose Menu (GUI)<br>
       Canvas<br>
-      Event System<br>
       Main Camera
     </td>
   </tr>
@@ -396,16 +415,16 @@ This game will be released as a Windows executable.
 
 ### 2.7. Game Object List
 
-#### 2.7.1 Main Camera
+#### 2.7.1. Main Camera
 
 <table>
   <tr><th colspan="3">Main Camera</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Renders the game board, cards, and GUI.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>MainCamera</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Camera<br>
-      Audio Listener
+      Camera2D<br>
+      AudioListener2D<br>
+      AudioStreamPlayer
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
@@ -418,37 +437,16 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Orthographic camera sized so the full 5x5 board and next card preview fit on screen.</td></tr>
 </table>
 
-#### 2.7.2 Event System
-
-<table>
-  <tr><th colspan="3">Event System</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Handles mouse and touch input for the GUI and card placement.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Event System<br>
-      Standalone Input Module
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Canvas
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Required by Unity for GUI buttons to receive clicks.</td></tr>
-</table>
-
-#### 2.7.3 Level Manager
+#### 2.7.2. Level Manager
 
 <table>
   <tr><th colspan="3">Level Manager</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will control the overall run: current ante, money, and changing between the round and boss phases.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>GameController</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Level Manager (Script)
+      Level Manager<br>
+      Rewards Manager<br>
+      Pause Game
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
@@ -456,157 +454,12 @@ This game will be released as a Windows executable.
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      Round Manager<br>
-      Deck Manager<br>
-      Boss Manager<br>
+      n/a
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Single instance. Holds run data that carries over between rounds.</td></tr>
 </table>
 
-#### 2.7.4 Round Manager
-
-<table>
-  <tr><th colspan="3">Round Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will run a single round: draw a card, wait for the player to place it, and repeat until the board is full.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Round Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Deck Manager<br>
-      Board Manager<br>
-      Score Manager<br>
-      Boss Manager<br>
-      Level Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>The round ends when all 25 tiles are filled. The final score is compared against the boss/round target score.</td></tr>
-</table>
-
-#### 2.7.5 Deck Manager
-
-<table>
-  <tr><th colspan="3">Deck Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will hold the player's deck and handle shuffling, drawing, and discarding cards.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Deck Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Card<br>
-      Next Card Preview<br>
-      Round Manager<br>
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>The deck persists across rounds so card modifiers stay on their cards.</td></tr>
-</table>
-
-#### 2.7.6 Board Manager
-
-<table>
-  <tr><th colspan="3">Board Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will track the 5x5 grid and which tiles are filled.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Board Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Board<br>
-      Board Tile<br>
-      Score Manager<br>
-      Round Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Returns the 5 rows and 5 columns as 10 poker hands for scoring.</td></tr>
-</table>
-
-#### 2.7.7 Score Manager
-
-<table>
-  <tr><th colspan="3">Score Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will evaluate each 5-card hand and calculate the score.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Hand Evaluator (Script)<br>
-      Score Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Board Manager<br>
-      Boss Manager<br>
-      Line Result Indicator<br>
-      Score Popup
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Score is chips × mult. Card modifiers are applied first. Base chips and mult per hand type come from HandTypeData ScriptableObjects.</td></tr>
-</table>
-
-#### 2.7.8 Boss Manager
-
-<table>
-  <tr><th colspan="3">Boss Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will select the boss for the round and apply its rule.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Boss Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Boss Display<br>
-      Board Manager<br>
-      Score Manager<br>
-      Level Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Boss rules (e.g. a locked tile or a suit that scores 0) are stored as BossData ScriptableObjects.</td></tr>
-</table>
-
-#### 2.7.9 Audio Manager
-
-<table>
-  <tr><th colspan="3">Audio Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will play sound effects and music.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Audio Source<br>
-      Audio Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Level Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Uses DontDestroyOnLoad so music continues between scenes.</td></tr>
-</table>
-
-#### 2.7.10 Board
+#### 2.7.3. Board
 
 <table>
   <tr><th colspan="3">Board<br>(Prefab)</th></tr>
@@ -628,7 +481,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Spawns the 25 tiles and 10 line result indicators when the scene loads.</td></tr>
 </table>
 
-#### 2.7.11 Board Tile
+#### 2.7.4. Board Tile
 
 <table>
   <tr><th colspan="3">Board Tile<br>(Prefab)</th></tr>
@@ -652,40 +505,37 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Stores its row and column index. Can be locked or changed by a boss rule.</td></tr>
 </table>
 
-#### 2.7.12 Card
+#### 2.7.5. Card
 
 <table>
   <tr><th colspan="3">Card<br>(Prefab)</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will represent a playing card.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>Card</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Sprite<br>
-      Collider<br>
-      Card (Script)<br>
-      Card Drag (Script)
+      Transform2D<br>
+      Sprite2D<br>
+      Collider
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Next Card Preview / Board Tile</td></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
   <tr><td><b>Children</b></td><td>
       n/a
     </td></tr>
   <tr><td><b>Associations</b></td><td>
-      Deck Manager<br>
-      Score Manager
+      n/a
     </td></tr>
   <tr><td colspan="2"><b>Comments</b></td><td>Rank, suit, and sprite come from CardData. Modifiers come from CardModifierData ScriptableObjects.</td></tr>
 </table>
 
-#### 2.7.13 Line Result Indicator
+#### 2.7.6. Line Result Indicator
 
 <table>
   <tr><th colspan="3">Line Result Indicator<br>(Prefab)</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will show the hand type and score for one row or column after scoring.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Label
+      Transform2D<br>
+      Label
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Board</td></tr>
@@ -698,40 +548,16 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>There are 10 instances: one at the end of each row and each column.</td></tr>
 </table>
 
-#### 2.7.14  Next Card Preview
-
-<table>
-  <tr><th colspan="3">Next Card Preview<br>(Prefab)</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will show the card the player is currently placing and the number of cards left in the deck.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Sprite<br>
-      GUI Label<br>
-      Next Card Preview (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      Card
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Deck Manager<br>
-      Round Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Receives a new card from the Deck Manager after each placement.</td></tr>
-</table>
-
-#### 2.7.15 Boss Display
+#### 2.7.7. Boss Display
 
 <table>
   <tr><th colspan="3">Boss Display<br>(Prefab)</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will show the current boss name, icon, target score, and rule.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Image<br>
-      GUI Label
+      Transform2D<br>
+      Image<br>
+      Label
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
@@ -744,15 +570,15 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Updated at the start of each boss round.</td></tr>
 </table>
 
-#### 2.7.16 Score Popup
+#### 2.7.8. Score Popup
 
 <table>
   <tr><th colspan="3">Score Popup<br>(Prefab)</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will show floating text such as "+50 Chips" or "×2 Mult" during scoring.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Label<br>
+      Transform2D<br>
+      Label<br>
       Score Popup (Script)
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
@@ -766,25 +592,24 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Destroys itself after a short animation.</td></tr>
 </table>
 
-#### 2.7.17 Canvas (GUI)
+#### 2.7.9. Canvas (GUI)
 
 <table>
   <tr><th colspan="3">Canvas</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will be the Game Object providing GUI functionality.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Canvas<br>
-      Rectangle Transform<br>
-      Canvas Scaler<br>
-      Graphic Raycaster
+      CanvasLayer<br>
+      Transform2D<br>
+      Label<br>
+      Button
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
   <tr><td><b>Children</b></td><td>
-      Pause<br>
-      Round Won<br>
-      Game Over<br>
-      Boss Display
+      Pause Menu<br>
+      Lose Menu<br>
+      Rewards Menu<br>
     </td></tr>
   <tr><td><b>Associations</b></td><td>
       Main Camera<br>
@@ -792,15 +617,15 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>This provides the GUI elements of the game.</td></tr>
 </table>
 
-#### 2.7.18 Pause (GUI)
+#### 2.7.10. Pause (GUI)
 
 <table>
   <tr><th colspan="3">Pause</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will act as the pause menu when the player pauses the game.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      GUI Image<br>
-      GUI Button
+      Image<br>
+      Button
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
@@ -812,40 +637,17 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Comments</b></td><td>Sets the time scale to 0 so the game loop will not update.</td></tr>
 </table>
 
-### 2.7.19 Round Won (GUI)
+#### 2.7.11. Lose Menu (GUI)
 
 <table>
-  <tr><th colspan="3">Round Won</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will display the round results when the player reaches the target score.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Image<br>
-      GUI Label<br>
-      GUI Button
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Level Manager<br>
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Shows the final score and money earned. </td></tr>
-</table>
-
-#### 2.7.20 Game Over (GUI)
-
-<table>
-  <tr><th colspan="3">Game Over</th></tr>
+  <tr><th colspan="3">Lose Menu</th></tr>
   <tr><td colspan="2"><b>Description</b></td><td>Will display when the player's final score is below the target score.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Rect Transform<br>
-      GUI Image<br>
-      GUI Label<br>
-      GUI Button
+      Transform2D<br>
+      Image<br>
+      Label<br>
+      Button
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
@@ -855,34 +657,171 @@ This game will be released as a Windows executable.
   <tr><td><b>Associations</b></td><td>
       Level Manager<br>
     </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Contains buttons to retry or return to Scene01 (Main Menu).</td></tr>
-</table>
-
-#### 2.7.21 Modifier Manager
-
-<table>
-  <tr><th colspan="3">Modifier Manager</th></tr>
-  <tr><td colspan="2"><b>Description</b></td><td>Will track all active card and board modifier auras and apply, update, and remove them.</td></tr>
-  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
-  <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Modifier Manager (Script)
-    </td></tr>
-  <tr><th colspan="3">Related Game Objects</th></tr>
-  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
-  <tr><td><b>Children</b></td><td>
-      n/a
-    </td></tr>
-  <tr><td><b>Associations</b></td><td>
-      Card<br>
-      Board<br>
-      Board Tile<br>
-      Score Manager<br>
-      Deck Manager
-    </td></tr>
-  <tr><td colspan="2"><b>Comments</b></td><td>Modifier effects are stored as ScriptableObjects. The Score Manager asks the Modifier Manager for active modifiers during scoring.</td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Contains button to return to Scene01 (Main Menu).</td></tr>
 </table>
 
 ### 2.8. Component List and Flow Chart
+
+#### 2.8.1. UserInput
+
+<table>
+  <tr><td colspan="2">UserInput</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.2. MainMenuManager
+
+<table>
+  <tr><td colspan="2">MainMenuManager</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.3. SettingsManager
+
+<table>
+  <tr><td colspan="2">SettingsManager</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.4. LevelManager
+
+<table>
+  <tr><td colspan="2">LevelManager</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.5. RewardsManager
+
+<table>
+  <tr><td colspan="2">RewardsManager</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.6. PauseManager
+
+<table>
+  <tr><td colspan="2">PauseManager</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.7. RewardModifier
+
+<table>
+  <tr><td colspan="2">RewardModifier</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.8. BossModifier
+
+<table>
+  <tr><td colspan="2">BossModifier</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.9. Sprite2D (Provided)
+
+<table>
+  <tr><td colspan="2">Sprite2D</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.10. AnimatedSprite2D (Provided)
+
+<table>
+  <tr><td colspan="2">AnimatedSprite2D</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.11. Transform2D (Provided)
+
+<table>
+  <tr><td colspan="2">Transform2D</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.12. Camera2D (Provided)
+
+<table>
+  <tr><td colspan="2">Camera2D</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.13. AudioListener2D (Provided)
+
+<table>
+  <tr><td colspan="2">AudioListener2D</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.14. AudioStreamProvider (Provided)
+
+<table>
+  <tr><td colspan="2">AudioStreamProvider</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.15. CanvasLayer (Provided)
+
+<table>
+  <tr><td colspan="2">CanvasLayer</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.16. Label (Provided)
+
+<table>
+  <tr><td colspan="2">Label</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.17. Image (Provided)
+
+<table>
+  <tr><td colspan="2">Image</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
+
+#### 2.8.18. Button (Provided)
+
+<table>
+  <tr><td colspan="2">Button</td></tr>
+  <tr><td>Description</td><td></td></tr>
+  <tr><td>Requires</td><td></td></tr>
+  <tr><td>Comments</td><td></td></tr>
+</table>
 
 ## 3. Schedule
