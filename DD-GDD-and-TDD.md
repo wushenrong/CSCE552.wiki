@@ -146,60 +146,625 @@ This game will be released as a Windows executable.
 
 ### 2.7. Game Object List
 
-#### 2.7.1. Board
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.2. Cards
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.3. Board Modifier Aura
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.4. Card Modifier Aura
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.5. Deck
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.6. Boss
-- Description:
-- Tags:
-- Required Components: 
-- Related Game Objects:
-- Comments: 
-#### 2.7.7. Main Menu Manager
-- Description: Will handle button presses for the Main Menu and transition the player to the appropriate screne.
-- Tags: Scene Manager
-- Required Components: Main Menu Scene Manager
-- Related Game Objects: GUI Buttons, Dungeon Dive, Settings
-- Comments: 
+#### 2.7.1 Main Camera
 
-#### 2.7.8. Lose Menu Manager
-- Description: Will display the player's results when they fail to meet the point quota and will handle navigation back to the Main Menu.
-- Tags: 
-- Required Components:
-- Comments:
+<table>
+  <tr><th colspan="3">Main Camera</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Renders the game board, cards, and GUI.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>MainCamera</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Camera<br>
+      Audio Listener
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Canvas
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Orthographic camera sized so the full 5x5 board, joker area, and next card preview fit on screen.</td></tr>
+</table>
 
-#### 2.7.9. Settings Menu Manager
-- Description:
-- Tags: 
-- Required Components:
-- Comments:
+#### 2.7.2 Event System
+
+<table>
+  <tr><th colspan="3">Event System</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Handles mouse and touch input for the GUI and card placement.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Event System<br>
+      Standalone Input Module
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Canvas
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Required by Unity for GUI buttons to receive clicks.</td></tr>
+</table>
+
+#### 2.7.3 Game Manager
+
+<table>
+  <tr><th colspan="3">Game Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will control the overall run: current ante, money, and changing between the round, shop, and boss phases.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>GameController</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Game Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Round Manager<br>
+      Deck Manager<br>
+      Boss Manager<br>
+      Shop Manager<br>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Single instance. Holds run data that carries over between rounds.</td></tr>
+</table>
+
+#### 2.7.4 Round Manager
+
+<table>
+  <tr><th colspan="3">Round Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will run a single round: draw a card, wait for the player to place it, and repeat until the board is full.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Round Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Deck Manager<br>
+      Board Manager<br>
+      Score Manager<br>
+      Boss Manager<br>
+      Game Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>The round ends when all 25 tiles are filled. The final score is compared against the boss/round target score.</td></tr>
+</table>
+
+#### 2.7.5 Deck Manager
+
+<table>
+  <tr><th colspan="3">Deck Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will hold the player's deck and handle shuffling, drawing, and discarding cards.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Deck Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Card<br>
+      Next Card Preview<br>
+      Round Manager<br>
+      Shop Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>The deck persists across rounds so card modifiers bought in the shop stay on their cards.</td></tr>
+</table>
+
+#### 2.7.6 Board Manager
+
+<table>
+  <tr><th colspan="3">Board Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will track the 5x5 grid and which tiles are filled.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Board Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Board<br>
+      Board Tile<br>
+      Score Manager<br>
+      Round Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Returns the 5 rows and 5 columns as 10 poker hands for scoring.</td></tr>
+</table>
+
+#### 2.7.7 Score Manager
+
+<table>
+  <tr><th colspan="3">Score Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will evaluate each 5-card hand and calculate the score.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Hand Evaluator (Script)<br>
+      Score Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Board Manager<br>
+      Joker Slot Area<br>
+      Boss Manager<br>
+      Line Result Indicator<br>
+      Score Popup
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Score is chips × mult. Card modifiers are applied first, then jokers in slot order. Base chips and mult per hand type come from HandTypeData ScriptableObjects.</td></tr>
+</table>
+
+#### 2.7.8 Boss Manager
+
+<table>
+  <tr><th colspan="3">Boss Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will select the boss for the round and apply its rule.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Boss Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Boss Display<br>
+      Board Manager<br>
+      Score Manager<br>
+      Game Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Boss rules (e.g. a locked tile or a suit that scores 0) are stored as BossData ScriptableObjects.</td></tr>
+</table>
+
+#### 2.7.9 Shop Manager
+
+<table>
+  <tr><th colspan="3">Shop Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will generate shop items between rounds and handle buying and selling.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Shop Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Shop Item<br>
+      Shop Panel<br>
+      Deck Manager<br>
+      Joker Slot Area<br>
+      Game Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Spends and refunds money stored in the Game Manager.</td></tr>
+</table>
+
+#### 2.7.10 UI Manager
+
+<table>
+  <tr><th colspan="3">UI Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will update the HUD and open and close GUI panels.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      UI Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Canvas<br>
+      HUD<br>
+      Pause<br>
+      Shop Panel<br>
+      Round Won<br>
+      Game Over
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Other managers call the UI Manager instead of changing GUI elements directly.</td></tr>
+</table>
+
+#### 2.7.11 Audio Manager
+
+<table>
+  <tr><th colspan="3">Audio Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will play sound effects and music.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Audio Source<br>
+      Audio Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Game Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Uses DontDestroyOnLoad so music continues between scenes.</td></tr>
+</table>
+
+#### 2.7.12 Board
+
+<table>
+  <tr><th colspan="3">Board<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will represent the 5x5 game board.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Board Layout (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      Board Tile (x25)<br>
+      Line Result Indicator (x10)
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Board Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Spawns the 25 tiles and 10 line result indicators when the scene loads.</td></tr>
+</table>
+
+#### 2.7.13 Board Tile
+
+<table>
+  <tr><th colspan="3">Board Tile<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will represent one of the 25 spots where a card can be placed.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>Tile</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Sprite<br>
+      Collider<br>
+      Board Tile (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Board</td></tr>
+  <tr><td><b>Children</b></td><td>
+      Card (once placed)
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Board Manager<br>
+      Boss Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Stores its row and column index. Can be locked or changed by a boss rule.</td></tr>
+</table>
+
+#### 2.7.14 Card
+
+<table>
+  <tr><th colspan="3">Card<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will represent a playing card.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>Card</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Sprite<br>
+      Collider<br>
+      Card (Script)<br>
+      Card Drag (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Next Card Preview / Board Tile</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Deck Manager<br>
+      Score Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Rank, suit, and sprite come from CardData. Modifiers come from CardModifierData ScriptableObjects.</td></tr>
+</table>
+
+#### 2.7.15 Line Result Indicator
+
+<table>
+  <tr><th colspan="3">Line Result Indicator<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will show the hand type and score for one row or column after scoring.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Label
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Board</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Score Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>There are 10 instances: one at the end of each row and each column.</td></tr>
+</table>
+
+#### 2.7.16  Next Card Preview
+
+<table>
+  <tr><th colspan="3">Next Card Preview<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will show the card the player is currently placing and the number of cards left in the deck.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Sprite<br>
+      GUI Label<br>
+      Next Card Preview (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      Card
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Deck Manager<br>
+      Round Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Receives a new card from the Deck Manager after each placement.</td></tr>
+</table>
+
+#### 2.7.17 Boss Display
+
+<table>
+  <tr><th colspan="3">Boss Display<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will show the current boss name, icon, target score, and rule.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Image<br>
+      GUI Label
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Boss Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Updated at the start of each boss round.</td></tr>
+</table>
+
+#### 2.7.18 Shop Item
+
+<table>
+  <tr><th colspan="3">Shop Item<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will represent an item for sale in the shop.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Image<br>
+      GUI Label<br>
+      GUI Button<br>
+      Shop Item (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Shop Panel</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Shop Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Used for jokers, card modifiers, and card packs.</td></tr>
+</table>
+
+#### 2.7.19 Score Popup
+
+<table>
+  <tr><th colspan="3">Score Popup<br>(Prefab)</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will show floating text such as "+50 Chips" or "×2 Mult" during scoring.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Label<br>
+      Score Popup (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Score Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Destroys itself after a short animation.</td></tr>
+</table>
+
+#### 2.7.20 Canvas (GUI)
+
+<table>
+  <tr><th colspan="3">Canvas</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will be the Game Object providing GUI functionality.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Canvas<br>
+      Rectangle Transform<br>
+      Canvas Scaler<br>
+      Graphic Raycaster
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      HUD<br>
+      Pause<br>
+      Shop Panel<br>
+      Round Won<br>
+      Game Over<br>
+      Boss Display
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Main Camera<br>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>This provides the GUI elements of the game.</td></tr>
+</table>
+
+#### 2.7.21 HUD (GUI)
+
+<table>
+  <tr><th colspan="3">HUD</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will display the current score, target score, money, round, and deck count.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Label<br>
+      GUI Image
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Visible during rounds.</td></tr>
+</table>
+
+#### 2.7.22 Pause (GUI)
+
+<table>
+  <tr><th colspan="3">Pause</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will act as the pause menu when the player pauses the game.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      GUI Image<br>
+      GUI Button
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Sets the time scale to 0 so the game loop will not update.</td></tr>
+</table>
+
+#### 2.7.23 Shop Panel (GUI)
+
+<table>
+  <tr><th colspan="3">Shop Panel</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will display the shop between rounds.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Image<br>
+      GUI Label<br>
+      GUI Button
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      Shop Item
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Shop Manager<br>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Contains a button to continue to the next round.</td></tr>
+</table>
+
+### 2.7.24 Round Won (GUI)
+
+<table>
+  <tr><th colspan="3">Round Won</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will display the round results when the player reaches the target score.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Image<br>
+      GUI Label<br>
+      GUI Button
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Game Manager<br>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Shows the final score and money earned. The continue button opens the shop.</td></tr>
+</table>
+
+#### 2.7.25 Game Over (GUI)
+
+<table>
+  <tr><th colspan="3">Game Over</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will display when the player's final score is below the target score.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Rect Transform<br>
+      GUI Image<br>
+      GUI Label<br>
+      GUI Button
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Game Manager<br>
+      UI Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Contains buttons to retry or return to Scene01 (Main Menu).</td></tr>
+</table>
+
+#### 2.7.26 Modifier Manager
+
+<table>
+  <tr><th colspan="3">Modifier Manager</th></tr>
+  <tr><td colspan="2"><b>Description</b></td><td>Will track all active card and board modifier auras and apply, update, and remove them.</td></tr>
+  <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
+  <tr><td colspan="2"><b>Required Components</b></td><td>
+      Transform<br>
+      Modifier Manager (Script)
+    </td></tr>
+  <tr><th colspan="3">Related Game Objects</th></tr>
+  <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
+  <tr><td><b>Children</b></td><td>
+      n/a
+    </td></tr>
+  <tr><td><b>Associations</b></td><td>
+      Card<br>
+      Board<br>
+      Board Tile<br>
+      Joker<br>
+      Score Manager<br>
+      Shop Manager<br>
+      Deck Manager
+    </td></tr>
+  <tr><td colspan="2"><b>Comments</b></td><td>Modifier effects are stored as ScriptableObjects. The Score Manager asks the Modifier Manager for active modifiers during scoring.</td></tr>
+</table>
 
 ### 2.8. Component List and Flow Chart
 
