@@ -86,7 +86,7 @@ Dungeon Dive will be an exciting 2D poker squares rogue-like where the player us
 </div>
 
 <div align="center">
-  <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/45630660-2d76-4d1e-a161-82b7625d2ece" />
+  <img width="600" height="280" alt="image" src="https://github.com/user-attachments/assets/45630660-2d76-4d1e-a161-82b7625d2ece" />
   <p>Figure 2. Slay the Spire</p>
 </div>
 
@@ -429,6 +429,7 @@ This game will be released as a Windows executable.
 #### 2.6.3. Game Board
 
 <div align="center">
+  <img width="920" height="710" alt="image" src="https://github.com/user-attachments/assets/53d06b0a-7947-4263-9bf3-14910b7bf30c" />
   <p>Figure 16: Game BoardDesign</p>
 </div>
 
