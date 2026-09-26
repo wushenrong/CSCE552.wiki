@@ -70,6 +70,7 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
     - [2.8.16. Label (Provided)](#2816-label-provided)
     - [2.8.17. Image (Provided)](#2817-image-provided)
     - [2.8.18. Button (Provided)](#2818-button-provided)
+  - [2.9. Art List](#29-art-list)
 - [3. Schedule](#3-schedule)
 
 <!-- /TOC -->
