@@ -117,8 +117,8 @@ Reward Modifiers grant positive bonuses to tiles, allowing the player to score m
 </div>
 
 <div align="center">
-  <img width="400" alt="Boss Hover Example Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/boss_HOVER_example_sketch.png" />
-  <p>Figure 5. Boss Hover Example.</p>
+<img width="400" alt="Reward Modifier Hover Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png" />
+<p>Figure X. Reward Modifier Hover Example.</p>
 </div>
 
 ##### 1.2.1.4. Boss Tile Modifiers
@@ -137,7 +137,7 @@ Boss Tile Modifiers are negative effects that inhibit or reduce the player's abi
 
 ##### 1.2.1.5. Scoring and Points
 
-Points are determined using ‘poker hand’ point tallying applied to columns and rows.
+Points are determined using ‘poker hand’ point tallying applied to columns and rows. 
 
 #### 1.2.2. Objectives
 
