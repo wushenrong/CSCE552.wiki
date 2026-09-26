@@ -118,7 +118,7 @@ Reward Modifiers grant positive bonuses to tiles, allowing the player to score m
 
 <div align="center">
 <img width="400" alt="Reward Modifier Hover Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png" />
-<p>Figure X. Reward Modifier Hover Example.</p>
+<p>Figure 5. Reward Modifier Hover Example.</p>
 </div>
 
 ##### 1.2.1.4. Boss Tile Modifiers
