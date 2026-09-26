@@ -680,10 +680,10 @@ This game will be released as a Windows executable.
 #### 2.8.1. UserInput
 
 <table>
-  <tr><td colspan="2">UserInput</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">UserInput</th></tr>
+  <tr><td><b>Description</b></td><td>Will handle mouse input from the player for selecting cards, placing them on tiles, and pressing buttons.</td></tr>
+  <tr><td><b>Requires</b></td><td>Camera2D<br>LevelManager</td></tr>
+  <tr><td><b>Comments</b></td><td>Uses the Input and InputEvent system provided by the Game Engine. Input actions are set in the project's Input Map.</td></tr>
 </table>
 
 <div align="center">
@@ -694,28 +694,29 @@ This game will be released as a Windows executable.
 #### 2.8.2. MainMenuManager
 
 <table>
-  <tr><td colspan="2">MainMenuManager</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">MainMenuManager</th></tr>
+  <tr><td><b>Description</b></td><td>Will handle the button presses for the Main Menu and move the player to the Game Board, Settings Menu, or exit the game.</td></tr>
+  <tr><td><b>Requires</b></td><td>Button<br>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>The "Continue" button is only enabled when a saved run exists.</td></tr>
 </table>
 
 #### 2.8.3. SettingsManager
 
 <table>
-  <tr><td colspan="2">SettingsManager</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">SettingsManager</th></tr>
+  <tr><td><b>Description</b></td><td>Will handle the button presses for the Settings Menu and let the player change settings such as music and sound effect volume.</td></tr>
+  <tr><td><b>Requires</b></td><td>Button<br>Label<br>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>The "Back" button returns to whichever menu opened Settings. Settings are saved so they carry over between play sessions.</td></tr>
 </table>
+
 
 #### 2.8.4. LevelManager
 
 <table>
-  <tr><td colspan="2">LevelManager</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">LevelManager</th></tr>
+  <tr><td><b>Description</b></td><td>Will control a level on the Game Board: drawing cards, tracking placed cards, scoring the 5 rows and 5 columns, and checking the score against the point quota.</td></tr>
+  <tr><td><b>Requires</b></td><td>UserInput<br>RewardModifier<br>BossModifier<br>Label</td></tr>
+  <tr><td><b>Comments</b></td><td>Scoring happens once all 25 tiles are filled. Sends the player to the Rewards scene if the point quota is met, or the Lose Menu if it is not.</td></tr>
 </table>
 
 <div align="center">
@@ -726,19 +727,19 @@ This game will be released as a Windows executable.
 #### 2.8.5. RewardsManager
 
 <table>
-  <tr><td colspan="2">RewardsManager</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">RewardsManager</th></tr>
+  <tr><td><b>Description</b></td><td>Will display the reward choices after a level is beaten and handle the player's selection.</td></tr>
+  <tr><td><b>Requires</b></td><td>RewardModifier<br>Button<br>Label<br>Image</td></tr>
+  <tr><td><b>Comments</b></td><td>The chosen reward is added to the player's run and carries into the next level. Returns the player to the Game Board after a reward is chosen.</td></tr>
 </table>
 
-#### 2.8.6. PauseManager
 
+#### 2.8.6. PauseManager
 <table>
-  <tr><td colspan="2">PauseManager</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">PauseManager</th></tr>
+  <tr><td><b>Description</b></td><td>Will pause the game by pausing the scene tree, stopping the game loop. Unpausing resumes it. It will also show and hide the Pause Menu, which lets the player resume, open settings, or exit.</td></tr>
+  <tr><td><b>Requires</b></td><td>Button<br>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>The Pause Menu's process mode must be set to "When Paused" so its buttons still work while the rest of the game is paused.</td></tr>
 </table>
 
 <div align="center">
@@ -749,110 +750,111 @@ This game will be released as a Windows executable.
 #### 2.8.7. RewardModifier
 
 <table>
-  <tr><td colspan="2">RewardModifier</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">RewardModifier</th></tr>
+  <tr><td><b>Description</b></td><td>Will apply a card or board modifier effect during scoring, such as bonus points or a score multiplier.</td></tr>
+  <tr><td><b>Requires</b></td><td>LevelManager<br>Sprite2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Each modifier's name, description, and effect are stored as a Resource so new modifiers can be created without writing new code.</td></tr>
 </table>
 
 #### 2.8.8. BossModifier
 
 <table>
-  <tr><td colspan="2">BossModifier</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">BossModifier</th></tr>
+  <tr><td><b>Description</b></td><td>Will apply a boss tile rule to the board on boss levels, such as locking a tile or stopping a suit from scoring.</td></tr>
+  <tr><td><b>Requires</b></td><td>LevelManager<br>Sprite2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Stored as a Resource like RewardModifier. Applied at the start of a boss level before any cards are placed.</td></tr>
 </table>
 
 #### 2.8.9. Sprite2D (Provided)
 
 <table>
-  <tr><td colspan="2">Sprite2D</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Sprite2D</th></tr>
+  <tr><td><b>Description</b></td><td>Will display a 2D image for cards, tiles, the board, and modifiers.</td></tr>
+  <tr><td><b>Requires</b></td><td>Transform2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. The image is assigned in its "Texture" property.</td></tr>
 </table>
 
 #### 2.8.10. AnimatedSprite2D (Provided)
 
 <table>
-  <tr><td colspan="2">AnimatedSprite2D</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">AnimatedSprite2D</th></tr>
+  <tr><td><b>Description</b></td><td>Will display frame-by-frame animations, such as card effects or modifier auras.</td></tr>
+  <tr><td><b>Requires</b></td><td>Transform2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Animations are stored in a SpriteFrames resource.</td></tr>
 </table>
 
 #### 2.8.11. Transform2D (Provided)
 
 <table>
-  <tr><td colspan="2">Transform2D</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Transform2D</th></tr>
+  <tr><td><b>Description</b></td><td>Will be responsible for containing data related to position, rotation, and scale.</td></tr>
+  <tr><td><b>Requires</b></td><td>N/A</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Built into every 2D node rather than added separately.</td></tr>
 </table>
 
 #### 2.8.12. Camera2D (Provided)
 
 <table>
-  <tr><td colspan="2">Camera2D</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Camera2D</th></tr>
+  <tr><td><b>Description</b></td><td>Will control which part of the 2D scene is shown on screen.</td></tr>
+  <tr><td><b>Requires</b></td><td>Transform2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Only one camera is active at a time. Sized so the full board fits on screen.</td></tr>
 </table>
 
 #### 2.8.13. AudioListener2D (Provided)
 
 <table>
-  <tr><td colspan="2">AudioListener2D</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">AudioListener2D</th></tr>
+  <tr><td><b>Description</b></td><td>Will act as the "ear" that hears 2D sounds in the scene.</td></tr>
+  <tr><td><b>Requires</b></td><td>Transform2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. If none is set as current, the Game Engine uses the active Camera2D as the listener.</td></tr>
 </table>
 
 #### 2.8.14. AudioStreamProvider (Provided)
 
 <table>
-  <tr><td colspan="2">AudioStreamProvider</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">AudioStreamProvider</th></tr>
+  <tr><td><b>Description</b></td><td>Will play audio files such as music and sound effects within the game.</td></tr>
+  <tr><td><b>Requires</b></td><td>Audio File (AudioStream)<br>AudioListener2D</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine as the AudioStreamPlayer (music and GUI sounds) and AudioStreamPlayer2D (positional sounds) nodes.</td></tr>
 </table>
 
 #### 2.8.15. CanvasLayer (Provided)
 
 <table>
-  <tr><td colspan="2">CanvasLayer</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">CanvasLayer</th></tr>
+  <tr><td><b>Description</b></td><td>Will draw GUI elements on a separate layer above the game so they stay fixed on screen.</td></tr>
+  <tr><td><b>Requires</b></td><td>N/A</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Holds the HUD and all menus.</td></tr>
 </table>
 
 #### 2.8.16. Label (Provided)
 
 <table>
-  <tr><td colspan="2">Label</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Label</th></tr>
+  <tr><td><b>Description</b></td><td>Will display text such as the score, point quota, cards remaining, and menu titles.</td></tr>
+  <tr><td><b>Requires</b></td><td>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine.</td></tr>
 </table>
 
 #### 2.8.17. Image (Provided)
 
 <table>
-  <tr><td colspan="2">Image</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Image</th></tr>
+  <tr><td><b>Description</b></td><td>Will display images in the GUI, such as menu backgrounds and icons.</td></tr>
+  <tr><td><b>Requires</b></td><td>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine as the TextureRect node.</td></tr>
 </table>
 
 #### 2.8.18. Button (Provided)
 
 <table>
-  <tr><td colspan="2">Button</td></tr>
-  <tr><td>Description</td><td></td></tr>
-  <tr><td>Requires</td><td></td></tr>
-  <tr><td>Comments</td><td></td></tr>
+  <tr><th colspan="2">Button</th></tr>
+  <tr><td><b>Description</b></td><td>Will detect clicks and trigger actions such as New Game, Settings, Resume, and Exit.</td></tr>
+  <tr><td><b>Requires</b></td><td>CanvasLayer</td></tr>
+  <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Its "pressed" signal is connected to the manager scripts.</td></tr>
 </table>
+
 
 ## 3. Schedule
 
