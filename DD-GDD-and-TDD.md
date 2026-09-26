@@ -485,8 +485,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Description</b></td><td>Will represent the 5x5 game board.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Board Layout (Script)
+      Transform2D
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
@@ -507,10 +506,8 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Description</b></td><td>Will represent one of the 25 spots where a card can be placed.</td></tr>
   <tr><td colspan="2"><b>Tags</b></td><td>Tile</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
-      Transform<br>
-      Sprite<br>
-      Collider<br>
-      Board Tile (Script)
+      Transform2D<br>
+      Sprite2D
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Board</td></tr>
@@ -532,8 +529,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Tags</b></td><td>Card</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
       Transform2D<br>
-      Sprite2D<br>
-      Collider
+      Sprite2D
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>n/a</td></tr>
@@ -597,8 +593,7 @@ This game will be released as a Windows executable.
   <tr><td colspan="2"><b>Tags</b></td><td>n/a</td></tr>
   <tr><td colspan="2"><b>Required Components</b></td><td>
       Transform2D<br>
-      Label<br>
-      Score Popup (Script)
+      Label
     </td></tr>
   <tr><th colspan="3">Related Game Objects</th></tr>
   <tr><td rowspan="3"></td><td><b>Parent</b></td><td>Canvas</td></tr>
