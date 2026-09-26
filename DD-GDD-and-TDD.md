@@ -855,6 +855,207 @@ This game will be released as a Windows executable.
   <tr><td><b>Comments</b></td><td>Provided by the Game Engine. Its "pressed" signal is connected to the manager scripts.</td></tr>
 </table>
 
+### 2.9. Art List
+
+#### 2.9.1. Visual Assets
+
+##### 2.9.1.1. Player Sprite
+
+<table>
+  <tr><th colspan="2">Player</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the character that represents the player.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>N/A</td></tr>
+</table>
+
+##### 2.9.1.2. Card Sprites
+
+<table>
+  <tr><th colspan="2">Cards</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the 52 playing card faces and a card back.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>All cards will be the same size so they fit the board tiles. Each rank and suit must be easy to read at a glance.</td></tr>
+</table>
+
+##### 2.9.1.3. Board Sprite
+
+<table>
+  <tr><th colspan="2">Board</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the 5x5 game board that the tiles sit on.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>It will need space around the edges for the row and column scores.</td></tr>
+</table>
+
+##### 2.9.1.4. Tile Sprites
+
+<table>
+  <tr><th colspan="2">Tiles</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the 25 spots on the board where cards are placed.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>Will need an empty, highlighted (when a card can be placed), and locked version.</td></tr>
+</table>
+
+##### 2.9.1.5. Modifier Sprites
+
+<table>
+  <tr><th colspan="2">RewardModifiers</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the icons for the card and board reward modifiers.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>Each modifier will need its own icon so the player can tell them apart.</td></tr>
+</table>
+
+##### 2.9.1.6. Boss Sprites
+
+<table>
+  <tr><th colspan="2">Bosses</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the portraits that represent each boss.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>Shown on the Game Board during boss levels.</td></tr>
+</table>
+
+##### 2.9.1.7. Boss Tile Modifier Sprites
+
+<table>
+  <tr><th colspan="2">BossTileModifiers</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the overlays that show which tiles are affected by a boss rule.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>Must be clearly visible on top of both empty tiles and placed cards.</td></tr>
+</table>
+
+##### 2.9.1.8. HUD Sprites
+
+<table>
+  <tr><th colspan="2">HUD</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the panels behind the score, point quota, and cards remaining.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>N/A</td></tr>
+</table>
+
+##### 2.9.1.9. Menu Button Sprites
+
+<table>
+  <tr><th colspan="2">MenuButtons</th></tr>
+  <tr><td><b>Description</b></td><td>These will be the buttons used in every menu.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>Will need a normal, hover, and pressed version.</td></tr>
+</table>
+
+##### 2.9.1.10. Game Board Background Sprite
+
+<table>
+  <tr><th colspan="2">GameBoardBG</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the background behind the board to help separate it from the play area.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>It will need to be at least 1920 x 1080 resolution.</td></tr>
+</table>
+
+##### 2.9.1.11. Main Menu Background Sprite
+
+<table>
+  <tr><th colspan="2">MainMenuBG</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the background for the Main Menu.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>It will need to be at least 1920 x 1080 resolution.</td></tr>
+</table>
+
+##### 2.9.1.12. Rewards Background Sprite
+
+<table>
+  <tr><th colspan="2">RewardsBG</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the background for the Rewards scene.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>It will need to be at least 1920 x 1080 resolution.</td></tr>
+</table>
+
+##### 2.9.1.13. Lose Menu Background Sprite
+
+<table>
+  <tr><th colspan="2">LoseMenuBG</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the background for the Lose Menu.</td></tr>
+  <tr><td><b>Format</b></td><td>PNG RGBA</td></tr>
+  <tr><td><b>Comments</b></td><td>It will need to be at least 1920 x 1080 resolution.</td></tr>
+</table>
+
+##### 2.9.1.14. Text Font
+
+<table>
+  <tr><th colspan="2">Default Font (Provided)</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the standard font used throughout the game which will be provided by the Game Engine.</td></tr>
+  <tr><td><b>Format</b></td><td>TTF</td></tr>
+  <tr><td><b>Comments</b></td><td>N/A</td></tr>
+</table>
+
+#### 2.9.2. Audio Assets
+
+##### 2.9.2.1. Main Menu Music
+
+<table>
+  <tr><th colspan="2">MainTheme</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the theme music that plays during the main menu and settings.</td></tr>
+  <tr><td><b>Type</b></td><td>Music</td></tr>
+  <tr><td><b>Format</b></td><td>MP3, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should sound relaxed, like a card table or casino lounge.</td></tr>
+</table>
+
+##### 2.9.2.2. Game Board Music
+
+<table>
+  <tr><th colspan="2">LevelTheme</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the theme song that plays during normal levels.</td></tr>
+  <tr><td><b>Type</b></td><td>Music</td></tr>
+  <tr><td><b>Format</b></td><td>MP3, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be calm enough that the player can focus on placing cards.</td></tr>
+</table>
+
+##### 2.9.2.3. Boss Music
+
+<table>
+  <tr><th colspan="2">BossTheme</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the theme song that plays during boss levels.</td></tr>
+  <tr><td><b>Type</b></td><td>Music</td></tr>
+  <tr><td><b>Format</b></td><td>MP3, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be more intense than the LevelTheme.</td></tr>
+</table>
+
+##### 2.9.2.4. Lose Menu Music
+
+<table>
+  <tr><th colspan="2">LoseMusic</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the theme song that plays over the Lose Menu.</td></tr>
+  <tr><td><b>Type</b></td><td>Music</td></tr>
+  <tr><td><b>Format</b></td><td>MP3, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be short and somber.</td></tr>
+</table>
+
+##### 2.9.2.5. Card Draw
+
+<table>
+  <tr><th colspan="2">CardDrawSFX</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the sound when a card is drawn from the deck.</td></tr>
+  <tr><td><b>Type</b></td><td>SFX</td></tr>
+  <tr><td><b>Format</b></td><td>WAV, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be a quick card slide.</td></tr>
+</table>
+
+##### 2.9.2.6. Card Place
+
+<table>
+  <tr><th colspan="2">CardPlaceSFX</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the sound when a card is placed on a tile.</td></tr>
+  <tr><td><b>Type</b></td><td>SFX</td></tr>
+  <tr><td><b>Format</b></td><td>WAV, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be a soft snap or tap.</td></tr>
+</table>
+
+##### 2.9.2.7. Scoring
+
+<table>
+  <tr><th colspan="2">ScoreSFX</th></tr>
+  <tr><td><b>Description</b></td><td>This will be the sound when a row or column is scored.</td></tr>
+  <tr><td><b>Type</b></td><td>SFX</td></tr>
+  <tr><td><b>Format</b></td><td>WAV, 48.0 kHz, 24-bit, 192kbps</td></tr>
+  <tr><td><b>Comments</b></td><td>It should be a "ding" or chip clink that rises in pitch for better hands.</td></tr>
+</table>
 
 ## 3. Schedule
 
