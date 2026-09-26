@@ -182,7 +182,7 @@ This screen will appear after a successful round and will allow the player to ch
 
 <div align="center">
 <img width="400" alt="Reward Modifier Hover Sketch" src="https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png" />
-<p>Figure X. Reward Modifier Hover Example.</p>
+<p>Figure 11. Reward Modifier Hover Example.</p>
 </div>
 
 ##### 1.2.4.5. Lose Screen
@@ -207,6 +207,11 @@ We will be using Godot Engine to create this game. This open source, multiple pl
 This game will be released as a Windows executable.
 
 ### 2.4. Scenes State Diagram
+
+<div align="center">
+  <img width="1225" height="980" alt="Scenes State Diagram" src="https://github.com/user-attachments/assets/b20d1ad3-ae96-49b0-9376-e5733901f853" />
+  <p>Figure 13: Scene State Diagram</p>
+</div>
 
 ### 2.5. Scene List
 
@@ -409,9 +414,23 @@ This game will be released as a Windows executable.
 
 #### 2.6.1. Main Menu
 
+<div align="center">
+  <img width="1520" height="939" alt="Main Menu Component Design" src="https://github.com/user-attachments/assets/b9155ab6-97f3-4ed1-a407-795e9ac58ee8" />
+  <p>Figure 14: Main Menu Component Design</p>
+</div>
+
 #### 2.6.2. Settings
 
+<div align="center">
+  <img width="1940" height="939" alt="Settings Component Design" src="https://github.com/user-attachments/assets/d1b2ce1e-7ca6-454f-b20d-b32b2da9e6ef" />
+  <p>Figure 15: Settings Component Design</p>
+</div>
+
 #### 2.6.3. Game Board
+
+<div align="center">
+  <p>Figure 16: Game BoardDesign</p>
+</div>
 
 ### 2.7. Game Object List
 
@@ -671,6 +690,11 @@ This game will be released as a Windows executable.
   <tr><td>Comments</td><td></td></tr>
 </table>
 
+<div align="center">
+  <img width="1387" height="1515" alt="UserInput Flowchart" src="https://github.com/user-attachments/assets/db67e666-4c18-47ff-9c94-466d2d69b405" />
+  <p>Figure 16: UserInput Flowchart</p>
+</div>
+
 #### 2.8.2. MainMenuManager
 
 <table>
@@ -698,6 +722,11 @@ This game will be released as a Windows executable.
   <tr><td>Comments</td><td></td></tr>
 </table>
 
+<div align="center">
+  <img width="940" height="1465" alt="LevelManager Flowchart" src="https://github.com/user-attachments/assets/4eca341b-9098-4cf3-b4f2-8d321cd0fa17" />
+  <p>Figure 16: LevelManager Flowchart</p>
+</div>
+
 #### 2.8.5. RewardsManager
 
 <table>
@@ -715,6 +744,11 @@ This game will be released as a Windows executable.
   <tr><td>Requires</td><td></td></tr>
   <tr><td>Comments</td><td></td></tr>
 </table>
+
+<div align="center">
+  <img width="910" height="880" alt="PauseManager Flowchart" src="https://github.com/user-attachments/assets/e21293cb-e74d-4b73-841f-275933f12b29" />
+  <p>Figure 16: PauseManager Flowchart</p>
+</div>
 
 #### 2.8.7. RewardModifier
 
