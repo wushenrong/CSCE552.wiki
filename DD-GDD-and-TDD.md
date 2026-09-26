@@ -88,9 +88,23 @@ Tiles are the areas on the board where the cards in a player's hand can be playe
 
 Reward Modifiers grant positive bonuses to tiles, allowing the player to score much higher than a traditional game of poker square.
 
+<div align="center">
+![Reward Modifier Sketch](https://raw.githubusercontent.com/wushenrong/CSCE552/main/dungeon_dive/sketches/reward_modifier_sketch.png)
+  <p>Figure 3. Board Design</p>
+</div>
+
+<div align="center">
+![Reward Modifier Hover Sketch](https://github.com/wushenrong/CSCE552/blob/main/dungeon_dive/sketches/reward_modifierHOVER_sketch.png)
+</div>
+
 ##### 1.2.1.4. Boss Tile Modifiers
 
 Boss Tile Modifiers are negative effects that inhibit or reduce the player's ability to score along the affected tiles.
+
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
 
 ##### 1.2.1.5. Scoring and Points
 
@@ -108,17 +122,42 @@ The player will need to carefully modify their deck with Reward Modifiers so the
 
 The HUD or Heads up display will show all the important information such as current player reward modifiers, deck, board/tiles, current wave number, the round's point goal, the current points, the settings button, as well as a description for the next boss.
 
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
+
 ##### 1.2.4.2. Main Menu
 The main menu will feature the title of the game and buttons to start the game, go to the rules of the game, go to the game settings menu, or exit the program.
+
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
 
 ##### 1.2.4.3. Settings
 The settings screen will feature sliders that allow the user to adjust in-game sound effects and the background music.
 
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
+
 ##### 1.2.4.4. Reward Selection
 This screen will appear after a successful round and will allow the player to choose one of three randomized Reward Modifiers to modify their deck. Each reward option will have a hover that aids in visualizing how tiles are modified.
 
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
+
 ##### 1.2.4.5. Lose Screen
 When a player fails to meet the point quota to progress to the next round, they are presented with a screen with this information, the current round, their highest score amongst their rounds, and a button to return to the title screen.
+
+<div align="center">
+  <img width="194" height="208" alt="image" src="https://github.com/user-attachments/assets/68e4ac89-848b-4e4c-b9ab-bc0578e80cbb" />
+  <p>Figure 3. Board Design</p>
+</div>
 
 ## 2. Technical Design Document
 
