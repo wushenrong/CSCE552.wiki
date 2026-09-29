@@ -683,7 +683,7 @@ This game will be released as a Windows executable.
 <table>
   <tr><th colspan="2">UserInput</th></tr>
   <tr><td><b>Description</b></td><td>Will handle mouse input from the player for selecting cards, placing them on tiles, and pressing buttons.</td></tr>
-  <tr><td><b>Requires</b></td><td>Camera2D<br>LevelManager</td></tr>
+  <tr><td><b>Requires</b></td><td>Camera2D<br>InputEvent</td></tr>
   <tr><td><b>Comments</b></td><td>Uses the Input and InputEvent system provided by the Game Engine. Input actions are set in the project's Input Map.</td></tr>
 </table>
 
@@ -710,7 +710,6 @@ This game will be released as a Windows executable.
   <tr><td><b>Comments</b></td><td>The "Back" button returns to whichever menu opened Settings. Settings are saved so they carry over between play sessions.</td></tr>
 </table>
 
-
 #### 2.8.4. LevelManager
 
 <table>
@@ -734,8 +733,8 @@ This game will be released as a Windows executable.
   <tr><td><b>Comments</b></td><td>The chosen reward is added to the player's run and carries into the next level. Returns the player to the Game Board after a reward is chosen.</td></tr>
 </table>
 
-
 #### 2.8.6. PauseManager
+
 <table>
   <tr><th colspan="2">PauseManager</th></tr>
   <tr><td><b>Description</b></td><td>Will pause the game by pausing the scene tree, stopping the game loop. Unpausing resumes it. It will also show and hide the Pause Menu, which lets the player resume, open settings, or exit.</td></tr>
