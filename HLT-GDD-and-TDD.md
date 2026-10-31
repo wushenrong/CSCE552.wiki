@@ -138,6 +138,11 @@ Between trips, the player returns to the surface to buy better tools at the shop
 Our game takes inspiration from two games. The first is A Game About Digging A Hole, which turned a simple shovel and a backyard into a full game. Our game flips its premise and asks what happens when someone has to clean up after digging. The second is Punch The Walls, whose loop of breaking material into chunks, collecting it, and processing it for upgrades inspired the hole generation.
 
 <div align="center">
+  <img width="730" height="514" alt="CapsuleArt" src="https://github.com/user-attachments/assets/3a359444-788e-49c1-bd64-8b64f80dfe34" />
+  <p>Figure 1. ‘Hole Lotta Trouble’ Capsule Sketch</p>
+</div>
+
+<div align="center">
   <img width="800" alt="Reference Game 1" src="https://github.com/user-attachments/assets/f45a255d-cc6c-4cd2-9e30-05d4c9f67e25" />
   <p>Figure 2. A Game About Digging A Hole</p>
 </div>
