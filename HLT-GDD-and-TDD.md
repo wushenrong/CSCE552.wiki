@@ -533,28 +533,28 @@ This game will be released as a Windows executable.
 #### 2.6.1. Main
 
 <div align="center">
-  <img width="800" alt="Main Component Design" src="" />
+  <img width="800" alt="Main Component Design" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Main%20Scene.png" />
   <p>Figure 13. Main Component Design</p>
 </div>
 
 #### 2.6.2. Main Menu
 
 <div align="center">
-  <img width="800" alt="Main Menu Component Design" src="" />
+  <img width="800" alt="Main Menu Component Design" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Main%20Menu%20Scene.png" />
   <p>Figure 14. Main Menu Component Design</p>
 </div>
 
 #### 2.6.3. Settings
 
 <div align="center">
-  <img width="800" alt="Settings Component Design" src="" />
+  <img width="800" alt="Settings Component Design" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Settings%20Menu%20Scene.png" />
   <p>Figure 15. Settings Component Design</p>
 </div>
 
 #### 2.6.4. Game World
 
 <div align="center">
-  <img width="800" alt="Game World Component Design" src="" />
+  <img width="800" alt="Game World Component Design" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Game%20World%20Scene.png" />
   <p>Figure 16. Game World Component Design</p>
 </div>
 
@@ -964,22 +964,22 @@ This game will be released as a Windows executable.
 </table>
 
 <div align="center">
-  <img width="800" alt="Game Logic Flowchart" src="" />
+  <img width="800" alt="Game Logic Flowchart" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Game%20World%20Logic.png" />
   <p>Figure 17. Game Logic Flowchart</p>
 </div>
 
 <div align="center">
-  <img width="800" alt="Kinematics Logic Flowchart" src="" />
+  <img width="800" alt="Kinematics Logic Flowchart" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Kinematics%20Logic.png" />
   <p>Figure 18. Kinematics Logic Flowchart</p>
 </div>
 
 <div align="center">
-  <img width="800" alt="Interactable Menu Logic Flowchart" src="" />
+  <img width="800" alt="Interactable Menu Logic Flowchart" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Interactable%20Menu%20Logic.png" />
   <p>Figure 19. Interactable Menu Logic Flowchart</p>
 </div>
 
 <div align="center">
-  <img width="800" alt="Pause Menu Logic Flowchart" src="" />
+  <img width="800" alt="Pause Menu Logic Flowchart" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Pause%20Menu%20Logic.png" />
   <p>Figure 20. Pause Menu Logic Flowchart</p>
 </div>
 
