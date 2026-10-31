@@ -249,7 +249,7 @@ This game will be released as a Windows executable.
 ### 2.4. Scenes State Diagram
 
 <div align="center">
-  <img width="800" alt="Scene State Diagram" src="" />
+  <img width="800" alt="Scene State Diagram" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/images/scene%20state%20diagram.png" />
   <p>Figure 12. Scene State Diagram</p>
 </div>
 
