@@ -17,9 +17,11 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
       - [1.2.1.5. Hazards](#1215-hazards)
       - [1.2.1.6. Player Health and Respawning](#1216-player-health-and-respawning)
       - [1.2.1.7. Physics](#1217-physics)
-      - [1.2.1.8. Shop](#1218-shop)
-      - [1.2.1.9. Machines](#1219-machines)
-      - [1.2.1.10. Inventory](#12110-inventory)
+      - [1.2.1.8. Interacting](#1218-interacting)
+      - [1.2.1.9. Shop](#1219-shop)
+      - [1.2.1.10. Machines](#12110-machines)
+      - [1.2.1.11. Inventory](#12111-inventory)
+      - [1.2.1.12. Pausing](#12112-pausing)
     - [1.2.2. Objectives](#122-objectives)
     - [1.2.3. Conflict](#123-conflict)
     - [1.2.4. Menus and Interfaces](#124-menus-and-interfaces)
@@ -305,7 +307,7 @@ This game will be released as a Windows executable.
 ### 2.4. Scenes State Diagram
 
 <div align="center">
-  <img width="800" alt="Scene State Diagram" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/images/Scene%20State%20Diagram.png" />
+  <img width="800" alt="Scene State Diagram" src="https://raw.githubusercontent.com/wiki/wushenrong/CSCE552/Hole%20Lotta%20Trouble%20Diagrams/Scene%20State%20Diagram.png" />
   <p>Figure 12. Scene State Diagram</p>
 </div>
 
