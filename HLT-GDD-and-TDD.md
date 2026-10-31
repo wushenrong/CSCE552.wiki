@@ -139,12 +139,12 @@ Our game takes inspiration from two games. The first is A Game About Digging A H
 
 <div align="center">
   <img width="800" alt="Reference Game 1" src="https://github.com/user-attachments/assets/f45a255d-cc6c-4cd2-9e30-05d4c9f67e25" />
-  <p>Figure 1. A Game About Digging A Hole</p>
+  <p>Figure 2. A Game About Digging A Hole</p>
 </div>
 
 <div align="center">
   <img width="800" alt="Reference Game 2" src="https://github.com/user-attachments/assets/166f1999-fd6e-4cb2-8e92-090e26c9ab92" />
-  <p>Figure 2. Punch The Walls</p>
+  <p>Figure 3. Punch The Walls</p>
 </div>
 
 ### 1.2. Detailed Features and Mechanics
@@ -167,9 +167,20 @@ To fill the hole, the player selects an item, aims it at the hole, and presses L
 
 Items are the tools and materials the player uses to fill the hole. The player selects an item, holds it in first-person view, and uses it with Left Click. Each item has its own fill amount, animation, and sound effect. The player starts with a basic tool and can buy better items from the shop. The full item list is TBD.
 
+
+<div align="center">
+  <img width="638" height="449" alt="Tools" src="https://github.com/user-attachments/assets/2b2adf92-065e-4611-8d8b-bcc9d5ca1261" />
+  <p>Figure 4. Item Concept Sketch</p>
+</div>
+
 ##### 1.2.1.5. Hazards
 
 Hazards are dangers inside and around the hole that damage the player. Hazards include explosives, flooding water, and moving objects. Explosives and moving objects damage the player on contact and push them away, which can knock the player off ledges or deeper into the hole. Water makes the player float.
+
+<div align="center">
+  <img width="628" height="425" alt="Hazards" src="https://github.com/user-attachments/assets/67d8b3de-35dc-47f3-a3cb-67203799b45d" />
+  <p>Figure 4. Hazards Concept Sketch</p>
+</div>
 
 ##### 1.2.1.6. Player Health and Respawning
 
@@ -214,17 +225,17 @@ The main conflict is a race between the player and the hole. The hole grows on i
 The HUD or Heads up display will show the player's health, the hole's filled percentage, and the currently selected item.
 
 <div align="center">
-  <img width="800" alt="HUD Sketch" src="" />
-  <p>Figure 3. HUD Sketch</p>
+  <img width="839" height="597" alt="HUD" src="https://github.com/user-attachments/assets/6cdcb546-25f5-47e5-9f02-718e047f5246" />
+  <p>Figure 5. HUD Sketch</p>
 </div>
 
 ##### 1.2.4.2. Loading Screen
 
 The loading screen will show the title of the game and a loading indicator while the game loads. It moves to the Main Menu on its own once loading is finished.
 
-<div align="center">
-  <img width="800" alt="Loading Screen Sketch" src="" />
-  <p>Figure 4. Loading Screen Sketch</p>
+<div align="center"> 
+  <img width="633" height="449" alt="LoadingScreen" src="https://github.com/user-attachments/assets/9aee38c6-8e21-4133-84d4-24b10724f568" />
+  <p>Figure 6. Loading Screen Sketch</p>
 </div>
 
 ##### 1.2.4.3. Main Menu
@@ -232,8 +243,8 @@ The loading screen will show the title of the game and a loading indicator while
 The main menu will feature the title of the game and buttons to start a new game, load a saved game, open the settings menu, or quit the game.
 
 <div align="center">
-  <img width="800" alt="Main Menu Sketch" src="" />
-  <p>Figure 5. Main Menu Sketch</p>
+   <img width="781" height="548" alt="Main menu" src="https://github.com/user-attachments/assets/f5f7d5e4-47ca-4460-bc46-6e6eb33e30dd" />
+   <p>Figure 7. Main Menu Sketch</p>
 </div>
 
 ##### 1.2.4.4. Pause Menu
@@ -241,8 +252,8 @@ The main menu will feature the title of the game and buttons to start a new game
 The pause menu will pause the game and show buttons to resume the game, open the settings menu, or save and exit to the main menu.
 
 <div align="center">
-  <img width="800" alt="Pause Menu Sketch" src="" />
-  <p>Figure 6. Pause Menu Sketch</p>
+  <img width="778" height="548" alt="PauseMenu" src="https://github.com/user-attachments/assets/98ab1911-0201-44ec-95bb-bf66837c6834" />
+  <p>Figure 8. Pause Menu Sketch</p>
 </div>
 
 ##### 1.2.4.5. Settings
@@ -250,8 +261,8 @@ The pause menu will pause the game and show buttons to resume the game, open the
 The settings screen will feature sliders that allow the user to adjust the background music and in-game sound effects volume, and a button to go back to the menu that opened it.
 
 <div align="center">
-  <img width="800" alt="Settings Sketch" src="" />
-  <p>Figure 7. Settings Sketch</p>
+  <img width="837" height="595" alt="SettingsMenu" src="https://github.com/user-attachments/assets/43497ffd-5cde-47d0-bd26-19f09ff9561e" />
+  <p>Figure 9. Settings Sketch</p>
 </div>
 
 ##### 1.2.4.6. Shop Menu
@@ -259,8 +270,8 @@ The settings screen will feature sliders that allow the user to adjust the backg
 The shop menu will show the items available to buy, their prices, and the player's current currency. Selecting an item buys it and adds it to the inventory. A button closes the menu and returns the player to the game.
 
 <div align="center">
-  <img width="800" alt="Shop Menu Sketch" src="" />
-  <p>Figure 8. Shop Menu Sketch</p>
+  <img width="840" height="592" alt="ShopMenu" src="https://github.com/user-attachments/assets/4ed0d378-6230-42a0-ab29-01a882505cc2" />
+  <p>Figure 10. Shop Menu Sketch</p>
 </div>
 
 ##### 1.2.4.7. Machine Menu
@@ -269,7 +280,7 @@ The machine menu will show what the machine needs as input, what it produces, an
 
 <div align="center">
   <img width="800" alt="Machine Menu Sketch" src="" />
-  <p>Figure 9. Machine Menu Sketch</p>
+  <p>Figure 11. Machine Menu Sketch</p>
 </div>
 
 ##### 1.2.4.8. Inventory Menu
@@ -277,8 +288,8 @@ The machine menu will show what the machine needs as input, what it produces, an
 The inventory menu will show every item the player owns. Selecting an item makes it the player's held item. A button closes the menu and returns the player to the game.
 
 <div align="center">
-  <img width="800" alt="Inventory Menu Sketch" src="" />
-  <p>Figure 10. Inventory Menu Sketch</p>
+  <img width="837" height="593" alt="Inventory" src="https://github.com/user-attachments/assets/ba4df0bd-56c2-4704-9d99-c5e14565d133" />
+  <p>Figure 12. Inventory Menu Sketch</p>
 </div>
 
 ##### 1.2.4.9. Lose Screen
@@ -286,8 +297,8 @@ The inventory menu will show every item the player owns. Selecting an item makes
 When the player's health reaches 0, the "You Died" screen will appear with a button to respawn at the surface.
 
 <div align="center">
-  <img width="800" alt="Lose Screen Sketch" src="" />
-  <p>Figure 11. Lose Screen Sketch</p>
+  <img width="633" height="449" alt="LoadingScreen" src="https://github.com/user-attachments/assets/a7c627f7-9636-447b-b0c4-96f50f2e9e4e" />
+  <p>Figure 13. Lose Screen Sketch</p>
 </div>
 
 ## 2. Technical Design Document
