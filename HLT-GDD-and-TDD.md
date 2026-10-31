@@ -129,13 +129,19 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ### 1.1. Overview
 
+Hole Lotta Trouble will be a 3D first-person game about a hole that refuses to stay filled. Somebody else already dug it, and now it's the player's job to fill it back in. The problem is that it keeps growing. The player hauls dirt, rubble, and anything else that will fit down into the hole, using items and machines to fill it faster than it can spread. Hazards such as explosives, flooding water, and moving objects make every trip down dangerous. If the player's health reaches 0, they respawn at the surface and have to climb back in.
+
+Between trips, the player returns to the surface to buy better tools at the shop, feed materials into machines, and manage their inventory. Fill, haul, upgrade, repeat. Once the hole is 90% filled, the player can choose to finish the job or keep going.
+
+Our game takes inspiration from two games. The first is A Game About Digging A Hole, which turned a simple shovel and a backyard into a full game. Our game flips its premise and asks what happens when someone has to clean up after digging. The second is Punch The Walls, whose loop of breaking material into chunks, collecting it, and processing it for upgrades inspired the hole generation.
+
 <div align="center">
-  <img width="800" alt="A Game About Digging A Hole" src="" />
+  <img width="800" alt="Reference Game 1" src="https://github.com/user-attachments/assets/f45a255d-cc6c-4cd2-9e30-05d4c9f67e25" />
   <p>Figure 1. A Game About Digging A Hole</p>
 </div>
 
 <div align="center">
-  <img width="800" alt="Punch The Walls" src="" />
+  <img width="800" alt="Reference Game 2" src="https://github.com/user-attachments/assets/166f1999-fd6e-4cb2-8e92-090e26c9ab92" />
   <p>Figure 2. Punch The Walls</p>
 </div>
 
@@ -145,31 +151,65 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ##### 1.2.1.1. Holes
 
+The hole is the main play area. It is a large pit in the World that the player climbs down into and fills from the inside. The hole has a filled percentage that tracks how much of it has been filled, from 0% (empty) to 100% (completely filled). The filled percentage is shown on the HUD at all times.
+
 ##### 1.2.1.2. Hole Growth
+
+The hole never stops growing. Over time, it widens and deepens, which lowers its filled percentage. The player has to fill the hole faster than it grows to make progress. The hole only stops growing while the game is paused. The growth rate will be tuned during balancing so that the hole stays a threat without becoming impossible to keep up with.
 
 ##### 1.2.1.3. Filling Holes
 
+To fill the hole, the player selects an item, aims it at the hole, and presses Left Click to use it. If the item is used on the hole, the hole's filled percentage increases. Using an item anywhere else does nothing to the hole. Each item fills a different amount, so better items fill the hole faster.
+
 ##### 1.2.1.4. Items and Tools
+
+Items are the tools and materials the player uses to fill the hole. The player selects an item, holds it in first-person view, and uses it with Left Click. Each item has its own fill amount, animation, and sound effect. The player starts with a basic tool and can buy better items from the shop. The full item list is TBD.
 
 ##### 1.2.1.5. Hazards
 
+Hazards are dangers inside and around the hole that damage the player. Hazards include explosives, flooding water, and moving objects. Explosives and moving objects damage the player on contact and push them away, which can knock the player off ledges or deeper into the hole. Water makes the player float.
+
 ##### 1.2.1.6. Player Health and Respawning
+
+The player has a health value that goes down when they are damaged by a hazard. When health reaches 0, the "You Died" screen is shown. The player then respawns at the surface with full health. The hole keeps growing while the player climbs back down, so dying costs the player time.
 
 ##### 1.2.1.7. Physics
 
-##### 1.2.1.8. Shop
+The player moves with first-person controls and is affected by several forces each frame. Gravity pulls the player down when they are not on the ground. Buoyancy pushes the player up when they are in water. Explosives and moving objects apply a force against the player when they collide. After these forces are applied, the player moves in the direction they are pressing.
 
-##### 1.2.1.9. Machines
+##### 1.2.1.8. Interacting
 
-##### 1.2.1.10. Inventory
+The player can interact with the shop and machines when standing near them. Interacting opens a menu for that object, and interacting again or pressing the menu's close button closes it.
+
+##### 1.2.1.9. Shop
+
+The shop is located at the surface. When the player interacts with it, the Shop Menu opens and the player can buy new items. Bought items are added to the player's inventory. The currency used to buy items, and how the player earns it, is TBD.
+
+##### 1.2.1.10. Machines
+
+Machines are stations at the surface that the player can interact with. When the player interacts with a machine, the Machine Menu opens. Machines process materials into something more useful for filling the hole. The specific machines and what they produce are TBD.
+
+##### 1.2.1.11. Inventory
+
+The inventory holds every item the player owns. The player can open the Inventory Menu to see their items and choose which one to hold. The selected item is the one used when the player presses Left Click.
+
+##### 1.2.1.12. Pausing
+
+The player can pause the game at any time during gameplay. Pausing stops the hole from growing, stops all hazards, and opens the Pause Menu. Pressing Pause again or the Back button resumes the game.
 
 #### 1.2.2. Objectives
 
+The main objective is to fill the hole to 90% before it grows out of control. Once the hole reaches 90%, the player can choose to stop and end the game or keep filling. What happens if the player keeps going is TBD.
+
 #### 1.2.3. Conflict
+
+The main conflict is a race between the player and the hole. The hole grows on its own, so the player has to choose how to spend their time: filling the hole, returning to the surface for better items, or using machines. Hazards make every trip into the hole risky, and dying sends the player back to the surface while the hole keeps growing.
 
 #### 1.2.4. Menus and Interfaces
 
 ##### 1.2.4.1. HUD
+
+The HUD or Heads up display will show the player's health, the hole's filled percentage, and the currently selected item.
 
 <div align="center">
   <img width="800" alt="HUD Sketch" src="" />
@@ -178,12 +218,16 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ##### 1.2.4.2. Loading Screen
 
+The loading screen will show the title of the game and a loading indicator while the game loads. It moves to the Main Menu on its own once loading is finished.
+
 <div align="center">
   <img width="800" alt="Loading Screen Sketch" src="" />
   <p>Figure 4. Loading Screen Sketch</p>
 </div>
 
 ##### 1.2.4.3. Main Menu
+
+The main menu will feature the title of the game and buttons to start a new game, load a saved game, open the settings menu, or quit the game.
 
 <div align="center">
   <img width="800" alt="Main Menu Sketch" src="" />
@@ -192,12 +236,16 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ##### 1.2.4.4. Pause Menu
 
+The pause menu will pause the game and show buttons to resume the game, open the settings menu, or save and exit to the main menu.
+
 <div align="center">
   <img width="800" alt="Pause Menu Sketch" src="" />
   <p>Figure 6. Pause Menu Sketch</p>
 </div>
 
 ##### 1.2.4.5. Settings
+
+The settings screen will feature sliders that allow the user to adjust the background music and in-game sound effects volume, and a button to go back to the menu that opened it.
 
 <div align="center">
   <img width="800" alt="Settings Sketch" src="" />
@@ -206,12 +254,16 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ##### 1.2.4.6. Shop Menu
 
+The shop menu will show the items available to buy, their prices, and the player's current currency. Selecting an item buys it and adds it to the inventory. A button closes the menu and returns the player to the game.
+
 <div align="center">
   <img width="800" alt="Shop Menu Sketch" src="" />
   <p>Figure 8. Shop Menu Sketch</p>
 </div>
 
 ##### 1.2.4.7. Machine Menu
+
+The machine menu will show what the machine needs as input, what it produces, and a button to run it. A button closes the menu and returns the player to the game.
 
 <div align="center">
   <img width="800" alt="Machine Menu Sketch" src="" />
@@ -220,12 +272,16 @@ Team Members: Keith Crase, Jonathan Grimes, Samuel Wu
 
 ##### 1.2.4.8. Inventory Menu
 
+The inventory menu will show every item the player owns. Selecting an item makes it the player's held item. A button closes the menu and returns the player to the game.
+
 <div align="center">
   <img width="800" alt="Inventory Menu Sketch" src="" />
   <p>Figure 10. Inventory Menu Sketch</p>
 </div>
 
 ##### 1.2.4.9. Lose Screen
+
+When the player's health reaches 0, the "You Died" screen will appear with a button to respawn at the surface.
 
 <div align="center">
   <img width="800" alt="Lose Screen Sketch" src="" />
@@ -274,7 +330,6 @@ This game will be released as a Windows executable.
   <tr>
     <td><b>Game Objects</b></td>
     <td>
-      TODO (no component design yet)
     </td>
   </tr>
   <tr>
@@ -1392,7 +1447,7 @@ This game will be released as a Windows executable.
     <th>Team Tasks</th>
     <th>Programming Tasks</th>
     <th>Art Tasks</th>
-    <th>Testing TODO</th>
+    <th>Testing</th>
   </tr>
   <tr>
     <td>Week00<br>10/30<br>Wiki Launch</td>
